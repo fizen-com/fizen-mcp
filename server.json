@@ -8,12 +8,12 @@
     "url": "https://github.com/fizen-com/fizen-mcp",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "fizen-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },
@@ -38,7 +38,10 @@
           "isRequired": false,
           "format": "string",
           "default": "sandbox",
-          "choices": ["sandbox", "production"]
+          "choices": [
+            "sandbox",
+            "production"
+          ]
         }
       ]
     }

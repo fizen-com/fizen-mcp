@@ -27,7 +27,7 @@ Claude: fizen_list_banks → fizen_start_linking → (zatwierdzasz w banku) → 
 - **Dokumentacja, którą asystent umie przeczytać.** Pełny opis Fizen API jest w pakiecie i da się go przeszukiwać, więc asystent nie zgaduje nazw nagłówków ani kodów błędów.
 - **Prawdziwy sandbox w pętli.** Asystent woła `api.sandbox.fizen.com` Twoimi kluczami i widzi prawdziwe odpowiedzi, błędy i przypadki brzegowe.
 - **Klucze zostają u Ciebie.** Serwer działa lokalnie (stdio) i łączy się z Fizen API bezpośrednio. Nic nie przechodzi przez nasze serwery.
-- **Otwarty kod.** Widać dokładnie, co serwer robi z kluczami. Licencja Apache 2.0.
+- **Otwarty kod.** Widać dokładnie, co serwer robi z kluczami. Licencja Apache 2.0, bez gwarancji (zobacz [Zastrzeżenia](#zastrzeżenia)).
 
 ## Narzędzia
 
@@ -177,6 +177,16 @@ npm run build:mcpb   # paczka dla Claude Desktop w build/
 Wydanie: podbij wersję w `package.json`, `server.json` i `manifest.json` (test pilnuje, żeby się zgadzały), uzupełnij `CHANGELOG.md`, zrób `npm publish` i wypchnij tag `vX.Y.Z`. Workflow wydania dołączy paczkę dla Claude Desktop do wydania na GitHubie i opublikuje serwer w rejestrze MCP.
 
 Narzędzia dokumentacji czytają `spec/fizen-api.json`, kopię definicji OpenAPI publikowanej na [docs.fizen.com](https://docs.fizen.com), ograniczoną do AIS i sekcji ogólnych. Zmiany i zgłoszenia są mile widziane: zobacz [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Zastrzeżenia
+
+Fizen MCP to otwarte oprogramowanie udostępnione przez FIZEN Sp. z o.o. na [licencji Apache 2.0](LICENSE). Jest udostępniane **w stanie, w jakim jest ("as is"), bez żadnych gwarancji**, a odpowiedzialność FIZEN jest ograniczona zgodnie z art. 7 i 8 licencji. W szczególności:
+
+- **Nie jest częścią usługi Fizen API.** Umowa z Fizen obejmuje Fizen API. Ten serwer to bezpłatne narzędzie, bez SLA, bez obowiązku wsparcia i bez gwarancji, że nadąży za każdą zmianą API. Pomoc w zgłoszeniach na GitHubie udzielamy w miarę możliwości.
+- **Uruchamiasz go Ty, więc Ty odpowiadasz za sposób użycia:** jakie dane czyta, który asystent AI i dostawca modelu je dostaje, oraz zgodność z umową z Fizen, RODO i innymi przepisami.
+- **Nasze są tylko oficjalne źródła:** to repozytorium i publikowany z niego pakiet npm `fizen-mcp`. FIZEN nie odpowiada za wersje zmienione przez inne osoby, forki ani kopie rozpowszechniane gdzie indziej.
+- **Nazwa i logo Fizen** są znakami FIZEN Sp. z o.o. Licencja nie daje prawa do ich używania (art. 6). Zmieniona wersja nie może przedstawiać się jako oficjalny serwer Fizen.
+- **Dokumentacja w pakiecie** to kopia [docs.fizen.com](https://docs.fizen.com). Jeśli się różnią, rozstrzyga docs.fizen.com.
 
 ## O Fizen
 

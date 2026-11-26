@@ -1,6 +1,6 @@
 {
   "name": "fizen-mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "io.github.fizen-com/fizen-mcp",
   "description": "MCP server for the Fizen API: Open Banking account information (AIS) for Poland and Central Europe. Documentation, sandbox and account data for AI coding assistants and agents.",
   "license": "Apache-2.0",

@@ -20,7 +20,8 @@ Environment:
   FIZEN_TIMEOUT_MS             request timeout, default 30000
   FIZEN_ALLOW_CONSENT_CHANGES  true: allow granting and revoking consents in production
 
-Docs: https://github.com/fizen-com/fizen-mcp`);
+Docs: https://github.com/fizen-com/fizen-mcp
+Open source under the Apache License 2.0, provided as is, without warranty; not part of the Fizen API service.`);
   process.exit(0);
 }
 

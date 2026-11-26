@@ -28,7 +28,7 @@ Claude: fizen_list_banks → fizen_start_linking → (you approve at the bank) �
 - **Docs your assistant can read.** The full Fizen API reference is bundled and searchable, so the assistant stops guessing header names and status codes.
 - **A real sandbox in the loop.** It calls `api.sandbox.fizen.com` with your keys and sees real responses, errors and edge cases while it codes.
 - **Your keys stay with you.** The server runs locally over stdio and talks to the Fizen API directly. Nothing passes through any server of ours.
-- **Open source.** Read exactly what it does with your credentials. Apache 2.0.
+- **Open source.** Read exactly what it does with your credentials. Apache 2.0, provided as is (see [Disclaimer](#disclaimer)).
 
 ## What's inside
 
@@ -208,6 +208,16 @@ npm run build:mcpb   # build the Claude Desktop bundle into build/
 Releasing: bump the version in `package.json`, `server.json` and `manifest.json` (a test checks they agree), update `CHANGELOG.md`, `npm publish`, then push a `vX.Y.Z` tag. The release workflow attaches the Claude Desktop bundle to a GitHub release and publishes to the MCP Registry.
 
 The documentation tools read `spec/fizen-api.json`, a snapshot of the OpenAPI definition published at [docs.fizen.com](https://docs.fizen.com), limited to account information and the general sections. Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Disclaimer
+
+Fizen MCP is open-source software published by FIZEN Sp. z o.o. under the [Apache License 2.0](LICENSE). It is provided **"as is", without warranties or conditions of any kind**, and FIZEN's liability is limited as set out in sections 7 and 8 of the license. In particular:
+
+- **It is not part of the Fizen API service.** Your agreement with Fizen covers the Fizen API. This server is a free tool on top of it, with no SLA, no support obligation and no guarantee that it keeps up with every change of the API. Help through GitHub issues is best effort.
+- **You run it, so you are responsible for how it is used:** which data it reads, which AI assistant and model provider receive that data, and compliance with your agreement with Fizen, the GDPR and other law.
+- **Only the official sources are ours:** this repository and the npm package `fizen-mcp` published from it. FIZEN is not responsible for versions changed by anyone else, for forks, or for copies distributed elsewhere.
+- **The Fizen name and logo** are trademarks of FIZEN Sp. z o.o. The license does not grant the right to use them (section 6). A modified version must not present itself as the official Fizen server.
+- **The bundled documentation** is a snapshot of [docs.fizen.com](https://docs.fizen.com). Where they differ, docs.fizen.com prevails.
 
 ## About Fizen
 

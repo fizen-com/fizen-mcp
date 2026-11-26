@@ -7,7 +7,7 @@ Please report vulnerabilities privately, not in a public issue:
 - use GitHub's [private vulnerability reporting](https://github.com/fizen-com/fizen-mcp/security/advisories/new), or
 - email **contact@fizen.com** with "Security" in the subject.
 
-Include what you found, how to reproduce it and what an attacker could do with it. We confirm receipt within 3 business days and keep you informed until it is fixed. Please give us reasonable time to fix it before disclosing it.
+Include what you found, how to reproduce it and what an attacker could do with it. We aim to confirm receipt within 3 business days and to keep you informed until it is fixed. This is a best-effort commitment: the software is provided as is, without warranty (see the [LICENSE](LICENSE), sections 7 and 8). Please give us reasonable time to fix it before disclosing it.
 
 ## How the server handles secrets and data
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-11-26)
+
+- Disclaimer in the READMEs, NOTICE and the Claude Desktop extension: open-source software provided as is, without warranty, not part of the Fizen API service; only this repository and the npm package `fizen-mcp` are official.
+- `--help` says the same in one line.
+
 ## 0.1.1 (2026-11-26)
 
 - Published on npm as `fizen-mcp` (`npx -y fizen-mcp`).
