@@ -1,5 +1,5 @@
 {
-  "name": "@fizen/mcp",
+  "name": "fizen-mcp",
   "version": "0.1.0",
   "description": "MCP server for the Fizen API: Open Banking account information (AIS) for Poland and Central Europe. Documentation, sandbox and account data for AI coding assistants and agents.",
   "license": "Apache-2.0",
@@ -44,6 +44,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "start": "node dist/index.js",

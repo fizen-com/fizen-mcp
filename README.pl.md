@@ -4,6 +4,7 @@
 
 **Open Banking dla Twojego asystenta AI.** Serwer [MCP](https://modelcontextprotocol.io) dla [Fizen API](https://docs.fizen.com): dostęp do informacji o rachunkach bankowych (AIS, PSD2) w Polsce i Europie Środkowej, bezpośrednio w Claude Code, Claude Desktop, Cursorze, VS Code i każdym innym kliencie MCP.
 
+[![npm](https://img.shields.io/npm/v/fizen-mcp.svg)](https://www.npmjs.com/package/fizen-mcp)
 [![CI](https://github.com/fizen-com/fizen-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/fizen-com/fizen-mcp/actions/workflows/ci.yml)
 [![Licencja: Apache 2.0](https://img.shields.io/badge/licencja-Apache%202.0-blue.svg)](LICENSE)
 
@@ -55,7 +56,7 @@ Potrzebny jest Node.js 20 lub nowszy. Narzędzia dokumentacji działają od razu
 ### Claude Code
 
 ```bash
-claude mcp add fizen -e FIZEN_API_KEY=twoj-klucz -e FIZEN_TOKEN=twoj-token -- npx -y github:fizen-com/fizen-mcp
+claude mcp add fizen -e FIZEN_API_KEY=twoj-klucz -e FIZEN_TOKEN=twoj-token -- npx -y fizen-mcp
 ```
 
 ### Claude Desktop
@@ -67,7 +68,7 @@ Dodaj do `claude_desktop_config.json` (Ustawienia → Developer → Edit Config)
   "mcpServers": {
     "fizen": {
       "command": "npx",
-      "args": ["-y", "github:fizen-com/fizen-mcp"],
+      "args": ["-y", "fizen-mcp"],
       "env": {
         "FIZEN_API_KEY": "twoj-klucz",
         "FIZEN_TOKEN": "twoj-token"
@@ -81,7 +82,7 @@ Dodaj do `claude_desktop_config.json` (Ustawienia → Developer → Edit Config)
 
 Gotowe pliki konfiguracyjne są w katalogu [`examples/`](examples) (`cursor-mcp.json`, `vscode-mcp.json`). VS Code poprosi o klucze raz i zapisze je bezpiecznie.
 
-Każdy inny klient MCP działa tak samo: uruchamia `npx -y github:fizen-com/fizen-mcp` przez stdio ze zmiennymi środowiskowymi opisanymi niżej.
+Każdy inny klient MCP działa tak samo: uruchamia `npx -y fizen-mcp` przez stdio ze zmiennymi środowiskowymi opisanymi niżej.
 
 ## Klucze
 

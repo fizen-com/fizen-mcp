@@ -4,6 +4,7 @@
 
 **Open Banking for your AI assistant.** An [MCP](https://modelcontextprotocol.io) server for the [Fizen API](https://docs.fizen.com): bank account information (AIS, PSD2) for Poland and Central Europe, right inside Claude Code, Claude Desktop, Cursor, VS Code and any other MCP client.
 
+[![npm](https://img.shields.io/npm/v/fizen-mcp.svg)](https://www.npmjs.com/package/fizen-mcp)
 [![CI](https://github.com/fizen-com/fizen-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/fizen-com/fizen-mcp/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-3B5EF5.svg)](https://modelcontextprotocol.io)
@@ -56,7 +57,7 @@ You need Node.js 20 or later. The documentation tools work right away; the accou
 ### Claude Code
 
 ```bash
-claude mcp add fizen -e FIZEN_API_KEY=your-key -e FIZEN_TOKEN=your-token -- npx -y github:fizen-com/fizen-mcp
+claude mcp add fizen -e FIZEN_API_KEY=your-key -e FIZEN_TOKEN=your-token -- npx -y fizen-mcp
 ```
 
 ### Claude Desktop
@@ -68,7 +69,7 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
   "mcpServers": {
     "fizen": {
       "command": "npx",
-      "args": ["-y", "github:fizen-com/fizen-mcp"],
+      "args": ["-y", "fizen-mcp"],
       "env": {
         "FIZEN_API_KEY": "your-key",
         "FIZEN_TOKEN": "your-token"
@@ -87,7 +88,7 @@ Add to `.cursor/mcp.json` in your project (or `~/.cursor/mcp.json`):
   "mcpServers": {
     "fizen": {
       "command": "npx",
-      "args": ["-y", "github:fizen-com/fizen-mcp"],
+      "args": ["-y", "fizen-mcp"],
       "env": { "FIZEN_API_KEY": "your-key", "FIZEN_TOKEN": "your-token" }
     }
   }
@@ -107,14 +108,14 @@ Add to `.vscode/mcp.json`; VS Code asks for the keys once and stores them secure
   "servers": {
     "fizen": {
       "command": "npx",
-      "args": ["-y", "github:fizen-com/fizen-mcp"],
+      "args": ["-y", "fizen-mcp"],
       "env": { "FIZEN_API_KEY": "${input:fizen-key}", "FIZEN_TOKEN": "${input:fizen-token}" }
     }
   }
 }
 ```
 
-More ready-to-copy configs are in [`examples/`](examples). Any other MCP client works the same way: run `npx -y github:fizen-com/fizen-mcp` over stdio with the environment variables below.
+More ready-to-copy configs are in [`examples/`](examples). Any other MCP client works the same way: run `npx -y fizen-mcp` over stdio with the environment variables below.
 
 ## Getting keys
 

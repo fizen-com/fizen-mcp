@@ -2,7 +2,7 @@
   "mcpServers": {
     "fizen-docs": {
       "command": "npx",
-      "args": ["-y", "github:fizen-com/fizen-mcp"]
+      "args": ["-y", "fizen-mcp"]
     }
   }
 }

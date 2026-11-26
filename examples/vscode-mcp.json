@@ -6,7 +6,7 @@
   "servers": {
     "fizen": {
       "command": "npx",
-      "args": ["-y", "github:fizen-com/fizen-mcp"],
+      "args": ["-y", "fizen-mcp"],
       "env": {
         "FIZEN_API_KEY": "${input:fizen-key}",
         "FIZEN_TOKEN": "${input:fizen-token}"
