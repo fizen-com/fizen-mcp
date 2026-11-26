@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fizen-com/fizen-mcp",
+  "title": "Fizen API",
+  "description": "Open Banking account information (PSD2 AIS) for Poland and CEE: Fizen API docs, sandbox and data.",
+  "websiteUrl": "https://github.com/fizen-com/fizen-mcp",
+  "repository": {
+    "url": "https://github.com/fizen-com/fizen-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "fizen-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FIZEN_API_KEY",
+          "description": "Fizen API key. Without it only the documentation tools work.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FIZEN_TOKEN",
+          "description": "Fizen API token.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FIZEN_ENV",
+          "description": "sandbox (default) or production.",
+          "isRequired": false,
+          "format": "string",
+          "default": "sandbox",
+          "choices": ["sandbox", "production"]
+        }
+      ]
+    }
+  ]
+}

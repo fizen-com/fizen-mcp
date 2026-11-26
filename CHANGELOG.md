@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-11-26)
+
+- Published on npm as `fizen-mcp` (`npx -y fizen-mcp`).
+- Listed in the official MCP Registry as `io.github.fizen-com/fizen-mcp`.
+- One-click Claude Desktop extension (`.mcpb`) attached to each GitHub release.
+- The server reports the package's version.
+
 ## 0.1.0 (2026-11-26)
 
 First release.

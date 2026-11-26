@@ -1,0 +1,82 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.3",
+  "name": "fizen-mcp",
+  "display_name": "Fizen API",
+  "version": "0.1.1",
+  "description": "Open Banking account information (PSD2 AIS) for Poland and Central Europe: Fizen API docs, sandbox and account data.",
+  "long_description": "Brings the [Fizen API](https://docs.fizen.com) into Claude. Search and read the full API documentation without any keys. With your Fizen API key and token, list banks, start a bank consent, and read account details, balances, transactions and the account owner for retail and company accounts at the major banks in Poland, the Czech Republic, Slovakia, Hungary and Romania.\n\nThe server runs on your computer and talks to the Fizen API directly: your keys never pass through any other server. Fizen (FIZEN Sp. z o.o.) is an account information service provider supervised by the Polish Financial Supervision Authority (KNF register AISP13/2022).\n\nNo keys yet? Open a developer account at https://company.fizen.com/signup?as=developer and request the sandbox.",
+  "author": {
+    "name": "FIZEN Sp. z o.o.",
+    "email": "contact@fizen.com",
+    "url": "https://fizen.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fizen-com/fizen-mcp"
+  },
+  "homepage": "https://github.com/fizen-com/fizen-mcp",
+  "documentation": "https://github.com/fizen-com/fizen-mcp#readme",
+  "support": "https://github.com/fizen-com/fizen-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/index.js"],
+      "env": {
+        "FIZEN_ENV": "${user_config.environment}",
+        "FIZEN_API_KEY": "${user_config.api_key}",
+        "FIZEN_TOKEN": "${user_config.token}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "fizen_docs_list", "description": "Every section and endpoint of the Fizen API documentation" },
+    { "name": "fizen_docs_search", "description": "Keyword search across the Fizen API documentation" },
+    { "name": "fizen_docs_read", "description": "One documentation section or endpoint in full" },
+    { "name": "fizen_environment", "description": "The environment in use and whether keys are set" },
+    { "name": "fizen_list_banks", "description": "Banks available for account information" },
+    { "name": "fizen_start_linking", "description": "Start a bank consent and get the bank page for the user" },
+    { "name": "fizen_get_account", "description": "Account details, balances and consent expiry" },
+    { "name": "fizen_get_transactions", "description": "Transaction history of a linked account" },
+    { "name": "fizen_get_account_owner", "description": "Account owner name and address (KYC)" },
+    { "name": "fizen_get_consent_definitions", "description": "Consent types configured for your API client" },
+    { "name": "fizen_get_user_consents", "description": "Consents recorded for one end user" },
+    { "name": "fizen_grant_consents", "description": "Record consents an end user granted" },
+    { "name": "fizen_revoke_consents", "description": "Revoke an end user's consents" }
+  ],
+  "keywords": ["open banking", "psd2", "ais", "bank", "poland", "fizen", "api"],
+  "license": "Apache-2.0",
+  "privacy_policies": ["https://fizen.com/privacy-policy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "user_config": {
+    "environment": {
+      "type": "string",
+      "title": "Environment",
+      "description": "sandbox (api.sandbox.fizen.com) or production (api.app.fizen.com).",
+      "default": "sandbox",
+      "required": false
+    },
+    "api_key": {
+      "type": "string",
+      "title": "Fizen API key",
+      "description": "Leave empty to use only the documentation tools.",
+      "sensitive": true,
+      "required": false
+    },
+    "token": {
+      "type": "string",
+      "title": "Fizen API token",
+      "description": "The token that comes with your API key.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

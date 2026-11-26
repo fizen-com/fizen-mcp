@@ -62,7 +62,9 @@ claude mcp add fizen -e FIZEN_API_KEY=your-key -e FIZEN_TOKEN=your-token -- npx 
 
 ### Claude Desktop
 
-Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
+**One click:** download `fizen-mcp-<version>.mcpb` from the [latest release](https://github.com/fizen-com/fizen-mcp/releases/latest) and open it. Claude Desktop installs the extension and asks for your keys (optional; the documentation tools work without them).
+
+Or add it by hand to `claude_desktop_config.json` (Settings → Developer → Edit Config):
 
 ```json
 {
@@ -115,7 +117,7 @@ Add to `.vscode/mcp.json`; VS Code asks for the keys once and stores them secure
 }
 ```
 
-More ready-to-copy configs are in [`examples/`](examples). Any other MCP client works the same way: run `npx -y fizen-mcp` over stdio with the environment variables below.
+More ready-to-copy configs are in [`examples/`](examples). The server is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.fizen-com/fizen-mcp`. Any other MCP client works the same way: run `npx -y fizen-mcp` over stdio with the environment variables below.
 
 ## Getting keys
 
@@ -200,7 +202,10 @@ npm install        # also builds dist/
 npm test           # unit tests, no network
 npm run inspect    # try the tools in the MCP Inspector
 npm run update-spec  # refresh spec/fizen-api.json from docs.fizen.com
+npm run build:mcpb   # build the Claude Desktop bundle into build/
 ```
+
+Releasing: bump the version in `package.json`, `server.json` and `manifest.json` (a test checks they agree), update `CHANGELOG.md`, `npm publish`, then push a `vX.Y.Z` tag. The release workflow attaches the Claude Desktop bundle to a GitHub release and publishes to the MCP Registry.
 
 The documentation tools read `spec/fizen-api.json`, a snapshot of the OpenAPI definition published at [docs.fizen.com](https://docs.fizen.com), limited to account information and the general sections. Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 

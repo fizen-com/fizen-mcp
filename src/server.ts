@@ -1,6 +1,7 @@
 // The Fizen MCP server: documentation tools (no credentials needed) and account information (AIS)
 // tools that call the Fizen API with the developer's own key and token.
 
+import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
@@ -8,7 +9,14 @@ import { CONSENT_TYPES, FizenApiError, FizenClient, MissingCredentialsError } fr
 import type { Config } from "./config.js";
 import { Docs } from "./docs.js";
 
-export const VERSION = "0.1.0";
+/** The package's version, from package.json (next to dist/ in the npm package and in the Claude Desktop bundle). */
+export const VERSION = (() => {
+  try {
+    return String((JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version?: string }).version ?? "0.0.0");
+  } catch {
+    return "0.0.0";
+  }
+})();
 
 const SIGN_UP = "https://company.fizen.com/signup?as=developer";
 const DOCS = "https://docs.fizen.com";

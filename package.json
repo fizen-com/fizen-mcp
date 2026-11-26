@@ -1,6 +1,7 @@
 {
   "name": "fizen-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.fizen-com/fizen-mcp",
   "description": "MCP server for the Fizen API: Open Banking account information (AIS) for Poland and Central Europe. Documentation, sandbox and account data for AI coding assistants and agents.",
   "license": "Apache-2.0",
   "author": "FIZEN Sp. z o.o. (https://fizen.com)",
@@ -33,6 +34,7 @@
   "files": [
     "dist",
     "spec",
+    "icon.png",
     "README.md",
     "README.pl.md",
     "LICENSE",
@@ -49,7 +51,8 @@
     "test": "vitest run",
     "start": "node dist/index.js",
     "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
-    "update-spec": "node scripts/update-spec.mjs"
+    "update-spec": "node scripts/update-spec.mjs",
+    "build:mcpb": "node scripts/build-mcpb.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

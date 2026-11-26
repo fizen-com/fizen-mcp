@@ -61,7 +61,9 @@ claude mcp add fizen -e FIZEN_API_KEY=twoj-klucz -e FIZEN_TOKEN=twoj-token -- np
 
 ### Claude Desktop
 
-Dodaj do `claude_desktop_config.json` (Ustawienia → Developer → Edit Config):
+**Jednym kliknięciem:** pobierz `fizen-mcp-<wersja>.mcpb` z [najnowszego wydania](https://github.com/fizen-com/fizen-mcp/releases/latest) i otwórz plik. Claude Desktop zainstaluje rozszerzenie i zapyta o klucze (opcjonalnie, narzędzia dokumentacji działają bez nich).
+
+Albo dodaj ręcznie do `claude_desktop_config.json` (Ustawienia → Developer → Edit Config):
 
 ```json
 {
@@ -81,6 +83,8 @@ Dodaj do `claude_desktop_config.json` (Ustawienia → Developer → Edit Config)
 ### Cursor i VS Code
 
 Gotowe pliki konfiguracyjne są w katalogu [`examples/`](examples) (`cursor-mcp.json`, `vscode-mcp.json`). VS Code poprosi o klucze raz i zapisze je bezpiecznie.
+
+Serwer jest też w [oficjalnym rejestrze MCP](https://registry.modelcontextprotocol.io) jako `io.github.fizen-com/fizen-mcp`.
 
 Każdy inny klient MCP działa tak samo: uruchamia `npx -y fizen-mcp` przez stdio ze zmiennymi środowiskowymi opisanymi niżej.
 
@@ -167,7 +171,10 @@ npm install          # buduje też dist/
 npm test             # testy jednostkowe, bez sieci
 npm run inspect      # narzędzia w MCP Inspectorze
 npm run update-spec  # odświeża spec/fizen-api.json z docs.fizen.com
+npm run build:mcpb   # paczka dla Claude Desktop w build/
 ```
+
+Wydanie: podbij wersję w `package.json`, `server.json` i `manifest.json` (test pilnuje, żeby się zgadzały), uzupełnij `CHANGELOG.md`, zrób `npm publish` i wypchnij tag `vX.Y.Z`. Workflow wydania dołączy paczkę dla Claude Desktop do wydania na GitHubie i opublikuje serwer w rejestrze MCP.
 
 Narzędzia dokumentacji czytają `spec/fizen-api.json`, kopię definicji OpenAPI publikowanej na [docs.fizen.com](https://docs.fizen.com), ograniczoną do AIS i sekcji ogólnych. Zmiany i zgłoszenia są mile widziane: zobacz [CONTRIBUTING.md](CONTRIBUTING.md).
 
