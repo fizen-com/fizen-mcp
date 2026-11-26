@@ -9,7 +9,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-stdio-3B5EF5.svg)](https://modelcontextprotocol.io)
 
-[Polski](README.pl.md) · [Fizen API docs](https://docs.fizen.com) · [Get sandbox keys](https://company.fizen.com/signup?as=developer)
+[Polski](https://github.com/fizen-com/fizen-mcp/blob/main/docs/README.pl.md) · [Fizen API docs](https://docs.fizen.com) · [Get sandbox keys](https://company.fizen.com/signup?as=developer)
 
 </div>
 

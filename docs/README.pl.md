@@ -6,9 +6,9 @@
 
 [![npm](https://img.shields.io/npm/v/fizen-mcp.svg)](https://www.npmjs.com/package/fizen-mcp)
 [![CI](https://github.com/fizen-com/fizen-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/fizen-com/fizen-mcp/actions/workflows/ci.yml)
-[![Licencja: Apache 2.0](https://img.shields.io/badge/licencja-Apache%202.0-blue.svg)](LICENSE)
+[![Licencja: Apache 2.0](https://img.shields.io/badge/licencja-Apache%202.0-blue.svg)](../LICENSE)
 
-[English](README.md) · [Dokumentacja Fizen API](https://docs.fizen.com) · [Klucze do sandboxa](https://company.fizen.com/signup?as=developer)
+[English](../README.md) · [Dokumentacja Fizen API](https://docs.fizen.com) · [Klucze do sandboxa](https://company.fizen.com/signup?as=developer)
 
 </div>
 
@@ -82,7 +82,7 @@ Albo dodaj ręcznie do `claude_desktop_config.json` (Ustawienia → Developer �
 
 ### Cursor i VS Code
 
-Gotowe pliki konfiguracyjne są w katalogu [`examples/`](examples) (`cursor-mcp.json`, `vscode-mcp.json`). VS Code poprosi o klucze raz i zapisze je bezpiecznie.
+Gotowe pliki konfiguracyjne są w katalogu [`examples/`](../examples) (`cursor-mcp.json`, `vscode-mcp.json`). VS Code poprosi o klucze raz i zapisze je bezpiecznie.
 
 Serwer jest też w [oficjalnym rejestrze MCP](https://registry.modelcontextprotocol.io) jako `io.github.fizen-com/fizen-mcp`.
 
@@ -160,7 +160,7 @@ Ten sam serwer działa z produkcją po ustawieniu `FIZEN_ENV=production` i klucz
 
 - Klucze są czytane ze zmiennych środowiskowych i wysyłane tylko jako nagłówki zapytań do Fizen API. Nie pojawiają się w wynikach narzędzi ani w logach.
 - Serwer działa lokalnie (stdio) i nie łączy się z niczym poza skonfigurowanym adresem Fizen API.
-- Podatności zgłaszaj poufnie: zobacz [SECURITY.md](SECURITY.md).
+- Podatności zgłaszaj poufnie: zobacz [SECURITY.md](../SECURITY.md).
 
 ## Rozwój
 
@@ -176,11 +176,11 @@ npm run build:mcpb   # paczka dla Claude Desktop w build/
 
 Wydanie: podbij wersję w `package.json`, `server.json` i `manifest.json` (test pilnuje, żeby się zgadzały), uzupełnij `CHANGELOG.md`, zrób `npm publish` i wypchnij tag `vX.Y.Z`. Workflow wydania dołączy paczkę dla Claude Desktop do wydania na GitHubie i opublikuje serwer w rejestrze MCP.
 
-Narzędzia dokumentacji czytają `spec/fizen-api.json`, kopię definicji OpenAPI publikowanej na [docs.fizen.com](https://docs.fizen.com), ograniczoną do AIS i sekcji ogólnych. Zmiany i zgłoszenia są mile widziane: zobacz [CONTRIBUTING.md](CONTRIBUTING.md).
+Narzędzia dokumentacji czytają `spec/fizen-api.json`, kopię definicji OpenAPI publikowanej na [docs.fizen.com](https://docs.fizen.com), ograniczoną do AIS i sekcji ogólnych. Zmiany i zgłoszenia są mile widziane: zobacz [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Zastrzeżenia
 
-Fizen MCP to otwarte oprogramowanie udostępnione przez FIZEN Sp. z o.o. na [licencji Apache 2.0](LICENSE). Jest udostępniane **w stanie, w jakim jest ("as is"), bez żadnych gwarancji**, a odpowiedzialność FIZEN jest ograniczona zgodnie z art. 7 i 8 licencji. W szczególności:
+Fizen MCP to otwarte oprogramowanie udostępnione przez FIZEN Sp. z o.o. na [licencji Apache 2.0](../LICENSE). Jest udostępniane **w stanie, w jakim jest ("as is"), bez żadnych gwarancji**, a odpowiedzialność FIZEN jest ograniczona zgodnie z art. 7 i 8 licencji. W szczególności:
 
 - **Nie jest częścią usługi Fizen API.** Umowa z Fizen obejmuje Fizen API. Ten serwer to bezpłatne narzędzie, bez SLA, bez obowiązku wsparcia i bez gwarancji, że nadąży za każdą zmianą API. Pomoc w zgłoszeniach na GitHubie udzielamy w miarę możliwości.
 - **Uruchamiasz go Ty, więc Ty odpowiadasz za sposób użycia:** jakie dane czyta, który asystent AI i dostawca modelu je dostaje, oraz zgodność z umową z Fizen, RODO i innymi przepisami.
@@ -194,4 +194,4 @@ Fizen MCP to otwarte oprogramowanie udostępnione przez FIZEN Sp. z o.o. na [lic
 
 ## Licencja
 
-[Apache License 2.0](LICENSE). Copyright 2026 FIZEN Sp. z o.o.
+[Apache License 2.0](../LICENSE). Copyright 2026 FIZEN Sp. z o.o.
