@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "fizen": {
+      "command": "npx",
+      "args": ["-y", "github:fizen-com/fizen-mcp"],
+      "env": {
+        "FIZEN_ENV": "sandbox",
+        "FIZEN_API_KEY": "your-key",
+        "FIZEN_TOKEN": "your-token"
+      }
+    }
+  }
+}

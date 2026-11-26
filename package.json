@@ -1,0 +1,62 @@
+{
+  "name": "@fizen/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the Fizen API: Open Banking account information (AIS) for Poland and Central Europe. Documentation, sandbox and account data for AI coding assistants and agents.",
+  "license": "Apache-2.0",
+  "author": "FIZEN Sp. z o.o. (https://fizen.com)",
+  "homepage": "https://github.com/fizen-com/fizen-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fizen-com/fizen-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fizen-com/fizen-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "fizen",
+    "open-banking",
+    "psd2",
+    "ais",
+    "account-information",
+    "poland",
+    "banking-api",
+    "claude",
+    "cursor"
+  ],
+  "type": "module",
+  "bin": {
+    "fizen-mcp": "dist/index.js"
+  },
+  "main": "dist/server.js",
+  "files": [
+    "dist",
+    "spec",
+    "README.md",
+    "README.pl.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/index.js",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js",
+    "update-spec": "node scripts/update-spec.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

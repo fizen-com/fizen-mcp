@@ -1,0 +1,16 @@
+{
+  "inputs": [
+    { "id": "fizen-key", "type": "promptString", "description": "Fizen API key", "password": true },
+    { "id": "fizen-token", "type": "promptString", "description": "Fizen API token", "password": true }
+  ],
+  "servers": {
+    "fizen": {
+      "command": "npx",
+      "args": ["-y", "github:fizen-com/fizen-mcp"],
+      "env": {
+        "FIZEN_API_KEY": "${input:fizen-key}",
+        "FIZEN_TOKEN": "${input:fizen-token}"
+      }
+    }
+  }
+}

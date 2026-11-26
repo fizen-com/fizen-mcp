@@ -1,0 +1,3101 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Fizen API definition",
+    "version": "latest",
+    "contact": {
+      "name": "API Support",
+      "email": "support@fizen.com",
+      "url": "https://fizen.com"
+    },
+    "x-logo": {
+      "url": "https://uploads-ssl.webflow.com/64bff36a2931cf7624e81393/64c018a99c416c19b06b7781_logo.svg",
+      "altText": "Fizen logo"
+    },
+    "x-source": "https://docs.fizen.com",
+    "x-retrieved": "2026-11-26"
+  },
+  "servers": [
+    {
+      "url": "https://api.app.fizen.com",
+      "description": "Default server"
+    },
+    {
+      "url": "https://api.sandbox.fizen.com",
+      "description": "Sandbox server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Welcome",
+      "description": "Fizen sp. z o.o. is a licensed entity with an entry in the AISP register obtained from the Polish Financial Supervision Authority (KNF), enabling the provision of the account information access service (AIS).\n\nThe Fizen API enables business customers, with the consent of the account owner, to access banking data in a standardised form. To do this, the Fizen API requires the account owner to grant consent through the relevant bank interface. Fizen provides the Fizen Widget, which can be embedded in a page as an iframe, to support this process.\n\nIn addition, Fizen enables access to the technology of the Payment Initiation Service (PIS) for the entities who own a PISP licence using their production certificates.\n"
+    },
+    {
+      "name": "Getting started",
+      "description": "\n**Access** **to** **API**\n\n  Access to FIZEN API is secured with two-step authentication:\n\n- **API** **KEY** and **TOKEN** – these are confidential values provided by FIZEN that enable identification and connection with the FIZEN API infrastructure. The apiKey and token value are required with each request to the FIZEN API. The value should be placed in the request header as an apiKey and token.\n\n- **IP** **ADDRESS** – is the source of each request to the FIZEN API. Each query should be sent from a server with one public IP ADDRESS. Before starting the production use of FIZEN API, you must provide the IP ADDRESS of the server from which requests will be sent to FIZEN API. In the case of FIZEN API SANDBOX tests, the IP address is not verified.\n\nTo enable full communication with the Fizen API, you must also provide the URL to which we will send the following parameters:\n- AIS service - `state`, `userId`, `bankId`, `accounts[accountId]`, `consentExpirationDateTime`\n- PIS service - `state`, `userId`, `bankId`, `paymentStatus`, `amount`, `executionDate`\n      \n**Initiation of AIS and PIS process**\n\nInitiation of services for AIS and PIS are based on the authorization of the user consent granted in the bank interface for access to the bank account. PIS initiation is based on initiating and authorising domestic payment for the retail account. Access to the service is available from the API or WIDGET level."
+    },
+    {
+      "name": "Features",
+      "description": "\nFIZEN API, with the account owner's consent, grants access to a variety of account types, including retail, company, and corporate accounts. \nIt offers a comprehensive suite of features, such as domestic payments, future-dated payments, express transactions, bundled services, and recurring payments, all of which are provided for major commercial banks.      \n\n - Poland:\n    - PKO BP\n    - Pekao SA\n    - Erste Bank Polska\n    - ING Bank Śląski\n    - mBank\n    - BNP Paribas Bank Polska S.A.\n    - Bank Millennium\n    - Alior Bank\n    - Velo Bank\n    - Credit Agricole\n    - Bank Pocztowy\n    - Bank Ochrony Środowiska\n    - Nest Bank\n    - Inteligo\n\n  - Czech Republic:\n    - Raiffeisen Czech Republic\n    - UniCredit Czech Republic\n    - Komerční banka\n    - CSOB Czech Republic\n    - Česká spořitelna (Erste)\n    - Moneta Money Bank\n\n - Slovakia:\n    - Slovenská sporiteľňa\n    - Slovakia Tatra Banka\n    - Raiffeisen Bank Slovakia\n    - CSOB Banka\n    - UniCredit\n    - Prima Banka\n\n - Hungary:\n    - Raiffeisenbank Hungary\n    - Erste Bank Hungary\n    - UniCredit Bank Hungary\n\n - Romania:\n    - Raiffeisen Romania\n    - UniCredit Bank Romania\n    - Banca Comercială Română\n\n\n**FIZEN WIDGET**\n\nFIZEN WIDGET enables the complementary service of the end user by enabling the transfer of consent in the banking interface for access to data from the account.\n\n* It takes care of the user login to the banking interface. Confidential data such as login and password for end-user online banking will never pass through the client's server, thus eliminating the occurrence of security risks.\n* Integration is quick and easy\n\nThe process of giving consent by the user in the banking interface using FIZEN WIDGET is as follows:\n\n<iframe width=\"250\" height=\"444\" src=\"https://www.youtube.com/embed/oFAGBZ8iyqg\" title=\"FIZEN AIS widget demo\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen></iframe>"
+    },
+    {
+      "name": "Environments",
+      "description": "**FIZEN API Sandbox**\n\nBefore the production connection, Fizen enables access to the test environment, which is connected to real banking environments in sandbox mode. The environment allows you to fully download the test information about the user's account in order to test our technology. When using FIZEN SANDBOX, access to FIZEN WIDGET and FIZEN API is given.\n\nFIZEN API (sandbox) url address:  https://api.sandbox.fizen.com/\n\nTo ensure the best possible user experience, we decided to make the following banks available in the test environment:\n  - fizenbank (Our test bank implementation.)\n  - ing\n  - alior\n  - mbank\n\nNormal working hours for the sandbox environment are from **8 AM to 6 PM UTC Time**. Outside of these hours, the environment enters a napping state. \nIf you decide to interact with it during non-operational hours, the environment will require 2 to 5 minutes to start up after the initial interaction.\n\nTest Data for bank sandboxes is available [here](https://docs.google.com/spreadsheets/d/1jmFf_hjz8SJ_eR9et80-SLSKOMjlKeoea42JLdoRGl8/edit#gid=1115838130)\n\nIn order to obtain access, apiKey and a token, please contact us at contact@fizen.com\n\n**FIZEN API Production**\n\nIn order to switch and gain access to the production FIZEN API environment, a request should be made by e-mail to contact@fizen.com along with the information about the IP ADDRESS that will be used to communicate with FIZEN API. After obtaining approval, the values of apiKey and a token will be sent to grant the establishment of production communication with the FIZEN API.\n\n- FIZEN API url address: https://api.app.fizen.com/"
+    },
+    {
+      "name": "ip_addresses",
+      "x-displayName": "IP Addresses",
+      "description": "\nSecuring your scripts from potentially suspicious calls is advised. To achieve this, consider implementing IP address filtering for incoming connections. \n\nYou should be aware of the IP address ranges associated with Fizen servers:\n\n**Sandbox environment**\n\n**IP:** 34.118.93.200\n\n**Production environment**\n\n**IP:**  34.116.211.162, 34.118.70.53\n"
+    },
+    {
+      "name": "lifetime",
+      "x-displayName": "State lifetime",
+      "description": "\nThe following table defines the lifetimes for the state depending on the type of operation\n\n | operation | lifetime |\n |-----------|-------|\n | AIS | 200 days | \n | PIS_DOMESTIC | 30 days | \n | PIS_EXPRESS | 30 days |\n | PIS_FUTURE | executionDate + 30 days |\n | CANCEL_PAYMENT | 30 days |\n | PIS_RECURRING | endDate + 30 days |\n | PIS_BUNDLE | latest executionDate + 30 days |"
+    },
+    {
+      "name": "notifications",
+      "x-displayName": "Notifications",
+      "description": "\nWhenever the process of authorizing an account or ordering a transaction is successfully completed, information about it will be sent to pre-configured endpoints using the POST method.\n\nTo ensure correct communication via the POST method, three return addresses need to be configured:\n\n- Return address for the AIS service - dedicated for successful responses for account information access operations.\n\n- Return address for the PIS service - dedicated to handling successful responses for payment initialisation.\n\n- Return address for error handling - common to the AIS and PIS services, used when errors occur.\n\nEach of these addresses should be configured individually to ensure the correct operation of the respective processes.\n\n\nOnce the operation is successful, the following parameters are transferred via POST endpoints:\n\n  **For AIS Service:**\n\n  | parameter | description |\n   |-----------|-------|\n   | state | A unique identifier used to maintain the state between the authorization request and the callback. Ensures the integrity of the flow. | \n   | userId | The unique identifier of the user initiating the AIS request. It helps the system identify and authenticate the specific user accessing account data. | \n   | bankId | The identifier of the bank selected by the user. Specifies which bank's account information is being accessed. |\n   | accounts | A list of account identifiers (IBANs or other account numbers) requested by the user for access. |\n   | consentExpirationDateTime | Date and time when the user's consent expires. After this moment, access to account data is no longer allowed. |\n\n  **For PIS Service:**\n      \n  | parameter | description |\n   |-----------|-------|\n   | state | A unique identifier used to maintain the state between the authorization request and the callback. Ensures the integrity of the flow. | \n   | userId | The unique identifier of the user initiating the PIS request. It helps the system identify and authenticate the specific user accessing account data. | \n   | bankId | The identifier of the bank selected by the user. Specifies which bank's account information is being accessed. | \n   | paymentStatus | The current status of the payment process. Indicates whether the payment is pending, completed, failed, or in progress. |\n   | amount | The total amount of the payment to be processed, typically provided in the format of a decimal value with currency. |\n   | executionDate | (Optional) The date on which the payment is scheduled to be executed. Format: YYYY-MM-DD |\n\n  The above parameters are necessary to complete the operation under the selected service.\n\n**Parameters** **transfer** **takes** **place** **in** **the** **following** **way:**\n\n- POST method - parameters are sent to the endpoint prepared on the client side. The endpoint must accept the following data structure:\n\n      AIS service:\n      \n      {\n      \"state\": \"ExAmPlEsTaT-5e83-11ed-a320-856ce1faa777\",\n      \"userId\": \"exampleUserId\",\n      \"bankId\": \"exampleBankId\",\n      \"accounts\": [\n        {\n          \"accountId\": \"ExampleAccountIIVzdweGpkUS95OTNnOTdxMXZrOEk0QjUwOU1tU2iMA==\"\n        },\n        {\n          \"accountId\": \"ExampleAccountIS9INW53c2k0M2g1cHFiN3pSWlRpKVFg0TWl1bFBncQ==\"\n        }\n      ]\n      },\n\n      PIS service:\n\n        {\n        \"state\": \"ExAmPlEsTaTece1a4cb6-5e83-11ed-a320-856ce1faa777\",\n        \"userId\": \"exampleUserId\",\n        \"bankId\": \"exampleBankId\",\n        \"paymentStatus\": \"examplePaymentStatus\",\n        \"amount\": \"0.01\"\n        }\n\n  **Possible Payment Statuses:**       \n\n   | Status         | Description                                                     |\n    |----------------|-----------------------------------------------------------------|\n    | SUBMITTED      | The payment has been successfully submitted and is awaiting execution. |\n    | SCHEDULED      | The payment is scheduled for a future date and awaits the specified date. |\n    | PENDING        | The payment is pending further verification or approval before execution. |\n    | IN_PROGRESS    | The recurring payment is correctly defined and executed according to the schedule, or bundle payments include at least one transaction with a future date (applies to the Fizen API). |\n    | RECURRING_PLANNED | The recurring payment is correctly defined and executed according to the schedule (applies to FIZEN PAY). |\n    | CANCELED       | The payment has been canceled by the user or the system before execution. |\n    | REJECTED       | The payment has been rejected and will not be executed.         |\n    | DONE           | The payment has been successfully executed and recorded in the recipient's account. |\n\n**Error notifications:**\n\nFor errors occurring during an AIS or PIS authorization flow, Fizen sends a POST request to the configured error callback endpoint. The error notification contains the bank response details when available:\n\n| parameter | description |\n|-----------|-------------|\n| errorId | A unique identifier for the error. |\n| errorDetails | A detailed message describing the error. |\n| bankId | Identifier of the bank related to the request. |\n| state | Unique state identifier used to track the request. |\n| userId | Unique user identifier. |\n| bankResponseCode | Optional response code returned by the bank. Included only when enabled in the client's configuration. |\n| bankResponseMessage | Optional response message returned by the bank. Included only when enabled in the client's configuration. |\n\nExample error notification:\n\n    {\n      \"errorId\": \"f9b8a9cd-...\",\n      \"errorDetails\": \"Bank rejected the payment\",\n      \"bankId\": \"mbank\",\n      \"state\": \"d42fa...\",\n      \"userId\": \"user-123\",\n      \"bankResponseCode\": 430,\n      \"bankResponseMessage\": \"Bank rejected the payment\"\n    }\n\nError notifications are sent for asynchronous errors in the authorization flow. Status endpoints return errors synchronously in the HTTP response and do not generate an additional error notification POST.\n\n`bankResponseCode` and `bankResponseMessage` are optional fields. Their presence in the HTTP `430` response or error notification POST depends on the client's configuration. If the relevant option is disabled, these fields are omitted."
+    },
+    {
+      "name": "banks_list",
+      "x-displayName": "Banks List",
+      "description": "A list of available banks for AIS and PIS services along with redirecting to the chosen bank interface"
+    },
+    {
+      "name": "consents",
+      "x-displayName": "Consents",
+      "description": "A list of available consents for Account Information Service (AIS), together with a complete consent management flow that allows clients to grant, verify, and revoke user consents in a transparent and controlled manner.\n\nThis part of the service provides full control over user consents, enabling clients to clearly manage which permissions have been granted.\n\nThrough dedicated endpoints, clients can:\n- retrieve the latest consent definitions configured for a given client\n- grant selected consents to a user based on a specific version\n- verify the current status of all consents assigned to a user\n- revoke previously granted consents at any time\n\nThis approach guarantees that access to user data is always aligned with explicitly granted permissions, supporting compliance with regulatory requirements and improving trust by giving clear visibility into how user consents are managed.\n\nAdditionally, the service integrates with the bank authorization flow, where the user is redirected to a bank interface to approve access. After successful authorization, the consent state is updated and can be managed via the available API operations.\n"
+    },
+    {
+      "name": "ais-retail",
+      "x-displayName": "Account Information Service",
+      "description": "FIZEN API for AIS, or Account Information Service, provides individuals with access to information about their payment accounts.\nWith AIS, you can conveniently monitor the real-time status of your finances through various third-party applications. \nThis service empowers users to gain a holistic view of their financial transactions and balances, making it easier to manage their financial affairs and make informed decisions about their money.\nAIS is a key component of PSD2 (Payment Services Directive 2), promoting financial transparency and enhancing the user's ability to leverage innovative financial tools and services.\n"
+    },
+    {
+      "name": "ais-company",
+      "x-displayName": "Account Information Service",
+      "description": "FIZEN  API for AIS, or Account Information Service, specifically caters to businesses, providing them with seamless access to information about their corporate payment accounts.\nThis service enables businesses to effortlessly monitor the real-time status of their finances through various third-party applications.\n\nAIS empowers corporate users to gain a comprehensive view of their financial transactions and balances, simplifying the management of their financial affairs and facilitating well-informed decision-making about their company's funds. \nThis heightened level of accessibility proves particularly valuable for businesses, offering streamlined monitoring of multiple accounts and supporting efficient financial planning.\n\nIt's crucial to recognize that AIS serves as a vital component of PSD2 (Payment Services Directive 2), contributing to financial transparency within the corporate sector. \nBy embracing AIS, businesses enhance their ability to leverage cutting-edge financial tools and services, fostering innovation and competitiveness in the financial landscape.\n"
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "Getting started",
+      "tags": [
+        "Welcome",
+        "Getting started",
+        "Features"
+      ]
+    },
+    {
+      "name": "General",
+      "tags": [
+        "Environments",
+        "ip_addresses",
+        "lifetime",
+        "notifications"
+      ]
+    },
+    {
+      "name": "Fizen API",
+      "tags": [
+        "banks_list",
+        "consents"
+      ]
+    },
+    {
+      "name": "Fizen API Retail",
+      "tags": [
+        "ais-retail"
+      ]
+    },
+    {
+      "name": "Fizen API Company",
+      "tags": [
+        "ais-company"
+      ]
+    }
+  ],
+  "paths": {
+    "/banks/list": {
+      "get": {
+        "tags": [
+          "banks_list"
+        ],
+        "summary": "Banks List",
+        "description": "List of available banks to authorise a consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+        "operationId": "BanksList",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/banks/list' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'operationType: AIS' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "operationType",
+            "in": "header",
+            "description": "Specify service to access.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AIS",
+                "PIS_DOMESTIC",
+                "PIS_RECURRING",
+                "PIS_BUNDLE",
+                "PIS_EXPRESS",
+                "PIS_FUTURE"
+              ]
+            },
+            "example": "AIS"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fizen-consents/consents": {
+      "get": {
+        "tags": [
+          "consents"
+        ],
+        "summary": "Get client consents definition",
+        "description": "Returns the latest version of consents configured for the client.\n\nRequired consents:\n  **AIS_POLICY_ACCEPTANCE, AIS_PERSONAL_DATA_PROCESSING, AIS_DATA_TRANSFER**\n\nOptional consents:\n  **AIS_DATA_TRANSFER_TO_THIRD_PARTY**\n",
+        "operationId": "GetClientConsents",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/fizen-consents/consents' \\\n--header 'apikey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN'\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "description": "API key assigned to the client (required in practice for authorization)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_API_KEY"
+            }
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Authorization token used to validate the request",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_TOKEN"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully returned client consents definition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "Response containing current consent definition for the client",
+                  "properties": {
+                    "consents": {
+                      "type": "array",
+                      "description": "List of available consents for the client",
+                      "items": {
+                        "type": "object",
+                        "description": "Single consent definition",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "Type of consent",
+                            "enum": [
+                              "AIS_POLICY_ACCEPTANCE",
+                              "AIS_PERSONAL_DATA_PROCESSING",
+                              "AIS_DATA_TRANSFER",
+                              "AIS_DATA_TRANSFER_TO_THIRD_PARTY"
+                            ],
+                            "example": "AIS_POLICY_ACCEPTANCE"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "description": "Version of consents definition accepted by the user",
+                            "example": 3
+                          },
+                          "content": {
+                            "type": "string",
+                            "description": "Full textual content of the consent shown to the user",
+                            "example": "I agree to the processing of my personal data..."
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Optional description of the consent shown to the user",
+                            "example": "Example descriptions of consent."
+                          },
+                          "isRequired": {
+                            "type": "boolean",
+                            "description": "Indicates whether the consent is mandatory",
+                            "example": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - invalid or missing credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - problem retrieving consents definition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fizen-consents/consents/{userId}": {
+      "get": {
+        "tags": [
+          "consents"
+        ],
+        "summary": "Get user consents",
+        "description": "Returns consents assigned to a specific user along with their current status.\n\nRequired consents:\n  **AIS_POLICY_ACCEPTANCE, AIS_PERSONAL_DATA_PROCESSING, AIS_DATA_TRANSFER**\n\nOptional consents:\n  **AIS_DATA_TRANSFER_TO_THIRD_PARTY**\n",
+        "operationId": "GetUserConsents",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/fizen-consents/consents/user-123' \\\n--header 'apikey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN'\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_API_KEY"
+            },
+            "description": "API key assigned to the client"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_TOKEN"
+            },
+            "description": "Authorization token"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "user-123"
+            },
+            "description": "Unique identifier of the user"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully returned user consents",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "User consents with current status",
+                  "properties": {
+                    "consents": {
+                      "type": "array",
+                      "description": "List of user consents",
+                      "items": {
+                        "type": "object",
+                        "description": "Single user consent",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "Type of consent",
+                            "enum": [
+                              "AIS_POLICY_ACCEPTANCE",
+                              "AIS_PERSONAL_DATA_PROCESSING",
+                              "AIS_DATA_TRANSFER",
+                              "AIS_DATA_TRANSFER_TO_THIRD_PARTY"
+                            ],
+                            "example": "AIS_POLICY_ACCEPTANCE"
+                          },
+                          "version": {
+                            "type": "integer",
+                            "description": "Version of consents assigned to the user",
+                            "example": 3
+                          },
+                          "content": {
+                            "type": "string",
+                            "description": "Consent content from definition",
+                            "example": "I agree to the processing of my personal data..."
+                          },
+                          "description": {
+                            "type": "string",
+                            "description": "Optional description of the consent shown to the user",
+                            "example": "Example descriptions of consent."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Current status of the consent",
+                            "enum": [
+                              "GRANTED",
+                              "REVOKED"
+                            ],
+                            "example": "GRANTED"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized - authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found - user does not exist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fizen-consents/consents/grant/{userId}": {
+      "post": {
+        "tags": [
+          "consents"
+        ],
+        "summary": "Grant consents to user",
+        "description": "Assigns selected consents to a user. Updates existing ones if already present.\n\nRequired consents:\n  **AIS_POLICY_ACCEPTANCE, AIS_PERSONAL_DATA_PROCESSING, AIS_DATA_TRANSFER**\n\nOptional consents:\n  **AIS_DATA_TRANSFER_TO_THIRD_PARTY**\n",
+        "operationId": "GrantConsents",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request POST \\\n--url 'https://api.sandbox.fizen.com/fizen-consents/consents/grant/user-123' \\\n--header 'apikey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"consentTypes\": [\n    \"AIS_POLICY_ACCEPTANCE\",\n    \"AIS_PERSONAL_DATA_PROCESSING\"\n  ]\n}'\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_API_KEY"
+            },
+            "description": "API key assigned to the client"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_TOKEN"
+            },
+            "description": "Authorization token"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "user-123"
+            },
+            "description": "Unique identifier of the user"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request containing consents to grant",
+                "required": [
+                  "consentTypes"
+                ],
+                "properties": {
+                  "consentTypes": {
+                    "type": "array",
+                    "description": "List of consent types to grant",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "description": "Consent type",
+                      "enum": [
+                        "AIS_POLICY_ACCEPTANCE",
+                        "AIS_PERSONAL_DATA_PROCESSING",
+                        "AIS_DATA_TRANSFER",
+                        "AIS_DATA_TRANSFER_TO_THIRD_PARTY"
+                      ],
+                      "example": "AIS_POLICY_ACCEPTANCE"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Consents successfully granted"
+          },
+          "400": {
+            "description": "Bad Request - validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fizen-consents/consents/revoke/{userId}": {
+      "post": {
+        "tags": [
+          "consents"
+        ],
+        "summary": "Revoke consents from user",
+        "description": "Revokes selected consents for a user.\n\nRequired consents:\n  **AIS_POLICY_ACCEPTANCE, AIS_PERSONAL_DATA_PROCESSING, AIS_DATA_TRANSFER**\n\nOptional consents:\n  **AIS_DATA_TRANSFER_TO_THIRD_PARTY**\n",
+        "operationId": "RevokeConsents",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request POST \\\n--url 'https://api.sandbox.fizen.com/fizen-consents/consents/revoke/user-123' \\\n--header 'apikey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"consentTypes\": [\n    \"AIS_POLICY_ACCEPTANCE\",\n    \"AIS_PERSONAL_DATA_PROCESSING\"\n  ]\n}'\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_API_KEY"
+            },
+            "description": "API key assigned to the client"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "YOUR_TOKEN"
+            },
+            "description": "Authorization token"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "user-123"
+            },
+            "description": "Unique identifier of the user"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Request containing consents to revoke",
+                "required": [
+                  "consentTypes"
+                ],
+                "properties": {
+                  "consentTypes": {
+                    "type": "array",
+                    "description": "List of consent types to revoke",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "description": "Consent type",
+                      "enum": [
+                        "AIS_POLICY_ACCEPTANCE",
+                        "AIS_PERSONAL_DATA_PROCESSING",
+                        "AIS_DATA_TRANSFER",
+                        "AIS_DATA_TRANSFER_TO_THIRD_PARTY"
+                      ],
+                      "example": "AIS_POLICY_ACCEPTANCE"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Consents successfully revoked"
+          },
+          "400": {
+            "description": "Bad Request - validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{bankId}/initiate/{redirectUri}": {
+      "get": {
+        "tags": [
+          "ais-retail"
+        ],
+        "summary": "Start Linking Process",
+        "description": "The process of gaining access to the user's account begins with the generation of redirect URL to the bank's interface, \nwhere the user can grant consent for access to their account information.\nAfter successfully completing the bank's process the user will be redirected to the specified redirect URL,and a callback with the relevant data will be sent.\n\n### **State Grouping for Extended Banking Transaction Access**\n\nThis feature allows **grouping of consents (states)** so that multiple states within the same group **can share tokens**, extending the time frame for fetching transactions beyond standard banking limits.\n\n### **Purpose**\n- Many banks impose strict time limits on transaction retrieval using a single consent (state).\n- For example, **PKO BP allows only up to 4 hours**, after which a new consent is required.\n- This solution will allow fetching transactions for at least **10 hours**, which for **PKO BP** would require three separate consents for the same account.\n\n### **How It Works**\n- **States will be grouped by the `userId` parameter**.\n- To belong to the same group, states must have the **same `userId`, `bank`, or client `apiKey`**.\n- If a **`userId` is not provided**, the state **will not be assigned to any group**.\n",
+        "operationId": "startLinking",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}/initiate/{redirectUri}' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'userId: 123' \\\n--header 'ip: 11.11.00.00' \\\n--header 'agent: My Agent 1.0' \\\n--header 'limitedScope: true' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "userId",
+            "in": "header",
+            "description": "The ID of the end user who agreed to provide access to the account information. ID generated on the client's side and passed to API FIZEN.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": 432532453425
+          },
+          {
+            "name": "ip",
+            "in": "header",
+            "description": "End user IP address",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "10.10.54.1"
+          },
+          {
+            "name": "agent",
+            "in": "header",
+            "description": "A browser agent that identifies the end user browser and operating system.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.96 Safari/537.36"
+          },
+          {
+            "name": "redirectUri",
+            "in": "path",
+            "description": "The address of the page to which the user will be redirected after completing the data sharing authorization process",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "https%3A%2F%2redirectUri.com"
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          },
+          {
+            "name": "limitedScope",
+            "in": "header",
+            "description": "Value informs whether access to the account will be limited to basic data.",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        },
+        "callbacks": {
+          "result": {
+            "$ref": "#/components/callbacks/AisCallback"
+          },
+          "errorResult": {
+            "$ref": "#/components/callbacks/ErrorCallback"
+          }
+        }
+      }
+    },
+    "/{bankId}/account/{accountId}": {
+      "get": {
+        "tags": [
+          "ais-retail"
+        ],
+        "summary": "Account Details",
+        "description": "This endpoint allows obtaining detailed information about the user's account for which they have previously granted consent, \nincluding information such as account owner, account number, account currency, available account balance, and account description.\nThe data returned by our system depends on the information provided by each respective bank. As a result, the details of the response may vary between different banks. \nUsers should account for potential differences in available data when integrating with our API.\n",
+        "operationId": "getAccountDetails",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}/account/{accountId}' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'state: d2b75e70-c135-11ed-9018-4510c14d98vc' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "state",
+            "in": "header",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "The bank account ID to which the end user has consented to provide access to the account information. One of the values necessary to query information about an account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "VmhJQ0lKSHBKcEJ4TXByNHE2U3BKMG1SU3JXYStFVXBISDdCQUhLaHJXcz0="
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountDetailsResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{bankId}/account/{accountId}/transactions": {
+      "get": {
+        "tags": [
+          "ais-retail"
+        ],
+        "summary": "Account Transactions",
+        "description": "This endpoint enables access to the transaction history for a specific account number for which consent has been obtained previously.\nThe data returned by our system depends on the information provided by each respective bank. As a result, the details of the response may vary between different banks.\nUsers should account for potential differences in available data when integrating with our API.\n\nIf certain transaction types cannot be retrieved due to an issue (e.g., database timeout, temporary service unavailability), \nthe response will still contain the successfully retrieved transactions and will also include a new field:  \n**`transactionsStatusesFetchFailures`**, which lists the transaction types that **failed to be fetched**.\n\nIf **all** transaction types fail to be retrieved:\n- The **transactions list will be empty**.\n- The **`transactionsStatusesFetchFailures` field will include all requested transaction types**.\n\nExample Scenarios:\n- Only `DONE` transactions fail for **mBank**.\n- Two transaction types fail for **Pekao**.\n- All transaction types fail for **Erste**.\n\n## Exception Handling\nThere is one exception to this mechanism:  \n**If the request exceeds the operation limit**, the system will return an explicit error response **without including the transactions list or the `transactionsStatusesFetchFailures` field**.  \nIn this case, the client must retry the request after resolving the issue (e.g., reducing the number of transactions requested).\n",
+        "operationId": "getTransactions",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}/account/{accountId}/transactions' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'state: d2b75e70-c135-11ed-9018-4510c14d98vc' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "state",
+            "in": "header",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          {
+            "name": "tradeDateFrom",
+            "in": "header",
+            "description": "Start date from which data should be returned (inclusive). The date must be in the past\n(earlier than today; today's date is not allowed). Expected format is ISO 8601 date (YYYY-MM-DD).\n",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-01-01"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "The bank account ID to which the end user has consented to provide access to the account information. One of the values necessary to query information about an account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "VmhJQ0lKSHBKcEJ4TXByNHE2U3BKMG1SU3JXYStFVXBISDdCQUhLaHJXcz0="
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          },
+          {
+            "name": "includeAllTransactionStatuses",
+            "in": "header",
+            "description": "Optional flag controlling which transaction statuses are returned in the response.\n\nBy default (when the header is not provided or set to false), the API returns only\ntransactions with the following statuses: DONE, PENDING, HOLD.\nTransactions with statuses REJECTED, CANCELED, and SCHEDULED are excluded.\n\nWhen set to true, the API returns all available transaction statuses,\nincluding REJECTED, CANCELED, and SCHEDULED (if such transactions exist\nfor the given bank/account).\n",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionListResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{bankId}/KYC/{accountId}": {
+      "get": {
+        "tags": [
+          "ais-retail"
+        ],
+        "summary": "KYC",
+        "description": "This service provides a transparent way to access the user's identity by leveraging the granted consent for account access. It provides a field containing crucial information, such as the user's name and address, for precise user identification.",
+        "operationId": "getKYCDetails",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}/KYC/{accountId}' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'state: d2b75e70-c135-11ed-9018-4510c14d98vc' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "state",
+            "in": "header",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "The bank account ID to which the end user has consented to provide access to the account information. One of the values necessary to query information about an account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "VmhJQ0lKSHBKcEJ4TXByNHE2U3BKMG1SU3JXYStFVXBISDdCQUhLaHJXcz0="
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KycDetailsResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{bankId}-company/initiate/{redirectUri}": {
+      "get": {
+        "tags": [
+          "ais-company"
+        ],
+        "summary": "Start Linking Process",
+        "description": "The process of gaining access to the user's account begins with the generation of redirect URL to the bank's interface, \nwhere the user can grant consent for access to their account information. \nAfter successfully completing the bank's process the user will be redirected to the specified redirect URL,and a callback with the relevant data will be sent. Endpoint dedicated for company bank accounts.\n\nFor corporate accounts, certain banks require additional information.\n\n**Corporate Bank Accounts:**\n - For **PKO Bank** corporate accounts, the parameter `psuContextIdentifierValue` is required. The client must obtain this **psuContextIdentifierValue** from the PKO online banking platform.\n - For **Paribas and Credit Agricole** corporate accounts, the parameter `nip` is required. This represents the company's tax identification number (NIP).\n\n### **State Grouping for Extended Banking Transaction Access**\n\nThis feature allows **grouping of consents (states)** so that multiple states within the same group **can share tokens**, extending the time frame for fetching transactions beyond standard banking limits.\n\n### **Purpose**\n- Many banks impose strict time limits on transaction retrieval using a single consent (state).\n- For example, **PKO BP allows only up to 4 hours**, after which a new consent is required.\n- This solution will allow fetching transactions for at least **10 hours**, which for **PKO BP** would require three separate consents for the same account.\n\n### **How It Works**\n- **States will be grouped by the `userId` parameter**.\n- To belong to the same group, states must have the **same `userId`, `bank`, or client `apiKey`**.\n- If a **`userId` is not provided**, the state **will not be assigned to any group**.\n",
+        "operationId": "startLinking",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}-company/initiate/{redirectUri}' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'userId: 123' \\\n--header 'ip: 11.11.00.00' \\\n--header 'agent: My Agent 1.0' \\\n--header 'limitedScope: true' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "userId",
+            "in": "header",
+            "description": "The unique ID of the end user who agreed to provide access to the account information. ID generated on the client's side and passed to API FIZEN.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": 432532453425
+          },
+          {
+            "name": "ip",
+            "in": "header",
+            "description": "End user IP address",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "10.10.54.1"
+          },
+          {
+            "name": "agent",
+            "in": "header",
+            "description": "A browser agent that identifies the end user browser and operating system.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.96 Safari/537.36"
+          },
+          {
+            "name": "redirectUri",
+            "in": "path",
+            "description": "The address of the page to which the user will be redirected after completing the data sharing authorization process",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "https%3A%2F%2redirectUri.com"
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          },
+          {
+            "name": "limitedScope",
+            "in": "header",
+            "description": "Value informs whether access to the account will be limited to basic data.",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "psuContextIdentifierValue",
+            "in": "header",
+            "description": "**Required for corporate accounts at PKO Bank.** The psuContextIdentifierValue must be obtained from the PKO online banking platform.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "PSU-123456789"
+          },
+          {
+            "name": "nip",
+            "in": "header",
+            "description": "**Required for corporate accounts at Paribas and Credit Agricole.** The company's tax identification number (NIP).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "pattern": "\\d{10}",
+            "example": "1234567890"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        },
+        "callbacks": {
+          "result": {
+            "$ref": "#/components/callbacks/AisCallback"
+          },
+          "errorResult": {
+            "$ref": "#/components/callbacks/ErrorCallback"
+          }
+        }
+      }
+    },
+    "/{bankId}-company/account/{accountId}": {
+      "get": {
+        "tags": [
+          "ais-company"
+        ],
+        "summary": "Account Details",
+        "description": "This endpoint allows obtaining detailed information about the user's account for which they have previously granted consent, including information such as account owner, account number, account currency, available account balance, and account description. The data returned by our system depends on the information provided by each respective bank. As a result, the details of the response may vary between different banks. Users should account for potential differences in available data when integrating with our API. Endpoint dedicated for company bank accounts.\nFor corporate accounts, certain banks require additional information.\n**Corporate Bank Accounts:** - For **PKO Bank** corporate accounts, the parameter `psuContextIdentifierValue` is required. The client must obtain this **psuContextIdentifierValue** from the PKO online banking platform. - For **Paribas and Credit Agricole** corporate accounts, the parameter `nip` is required. This represents the company's tax identification number (NIP).",
+        "operationId": "getAccountDetails",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}-company/account/{accountId}' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'state: d2b75e70-c135-11ed-9018-4510c14d98vc' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "state",
+            "in": "header",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "The bank account ID to which the end user has consented to provide access to the account information. One of the values necessary to query information about an account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "VmhJQ0lKSHBKcEJ4TXByNHE2U3BKMG1SU3JXYStFVXBISDdCQUhLaHJXcz0="
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          },
+          {
+            "name": "psuContextIdentifierValue",
+            "in": "path",
+            "type": "string",
+            "description": "**Required for corporate accounts at PKO Bank.** The psuContextIdentifierValue must be obtained from the PKO online banking platform.",
+            "example": "PSU-123456789"
+          },
+          {
+            "name": "nip",
+            "in": "header",
+            "type": "string",
+            "description": "**Required for corporate accounts at Paribas and Credit Agricole.** The company's tax identification number (NIP).",
+            "pattern": "\\d{10}",
+            "example": "1234567890"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountDetailsResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{bankId}-company/account/{accountId}/transactions": {
+      "get": {
+        "tags": [
+          "ais-company"
+        ],
+        "summary": "Account Transactions",
+        "description": "This endpoint enables access to the transaction history for a specific account number for which consent has been obtained previously.\nThe data returned by our system depends on the information provided by each respective bank. As a result, the details of the response may vary between different banks.\n\nIf certain transaction types cannot be retrieved due to an issue (e.g., database timeout, temporary service unavailability), \nthe response will still contain the successfully retrieved transactions and will also include a new field:  \n**`transactionsStatusesFetchFailures`**, which lists the transaction types that **failed to be fetched**.\n\nIf **all** transaction types fail to be retrieved:\n- The **transactions list will be empty**.\n- The **`transactionsStatusesFetchFailures` field will include all requested transaction types**.\n\nExample Scenarios:\n- Only `DONE` transactions fail for **mBank**.\n- Two transaction types fail for **Pekao**.\n- All transaction types fail for **Erste**.\n\n## Exception Handling\nThere is one exception to this mechanism:  \n**If the request exceeds the operation limit**, the system will return an explicit error response **without including the transactions list or the `transactionsStatusesFetchFailures` field**.  \nIn this case, the client must retry the request after resolving the issue (e.g., reducing the number of transactions requested).\n\nUsers should account for potential differences in available data when integrating with our API.\nEndpoint dedicated for company bank accounts.\n",
+        "operationId": "getTransactions",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}-company/account/{accountId}/transactions' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'state: d2b75e70-c135-11ed-9018-4510c14d98vc' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "state",
+            "in": "header",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          {
+            "name": "tradeDateFrom",
+            "in": "header",
+            "description": "Start date from which data should be returned (inclusive). The date must be in the past\n(earlier than today; today's date is not allowed). Expected format is ISO 8601 date (YYYY-MM-DD).\n",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2026-01-01"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "The bank account ID to which the end user has consented to provide access to the account information. One of the values necessary to query information about an account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "VmhJQ0lKSHBKcEJ4TXByNHE2U3BKMG1SU3JXYStFVXBISDdCQUhLaHJXcz0="
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          },
+          {
+            "name": "includeAllTransactionStatuses",
+            "in": "header",
+            "description": "Optional flag controlling which transaction statuses are returned in the response.\n\nBy default (when the header is not provided or set to false), the API returns only\ntransactions with the following statuses: DONE, PENDING, HOLD.\nTransactions with statuses REJECTED, CANCELED, and SCHEDULED are excluded.\n\nWhen set to true, the API returns all available transaction statuses,\nincluding REJECTED, CANCELED, and SCHEDULED (if such transactions exist\nfor the given bank/account).\n",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionListResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError429"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{bankId}-company/KYC/{accountId}": {
+      "get": {
+        "tags": [
+          "ais-company"
+        ],
+        "summary": "KYC",
+        "description": "This service provides a transparent way to access the user's identity by leveraging the granted consent for account access. It provides a field containing crucial information, such as the user's name and address, for precise user identification. Endpoint dedicated for company bank accounts.",
+        "operationId": "getKYCDetails",
+        "x-codeSamples": [
+          {
+            "lang": "cURL",
+            "label": "cURL",
+            "source": "curl --request GET \\\n--url 'https://api.sandbox.fizen.com/{bankId}-company/KYC/{accountId}' \\\n--header 'apiKey: YOUR_API_KEY' \\\n--header 'token: YOUR_TOKEN' \\\n--header 'state: d2b75e70-c135-11ed-9018-4510c14d98vc' \\\n"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "apiKey",
+            "in": "header",
+            "description": "Individual API key assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_API_KEY"
+          },
+          {
+            "name": "token",
+            "in": "header",
+            "description": "Individual token assigned by FIZEN enabling connection with FIZEN API",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR_TOKEN"
+          },
+          {
+            "name": "state",
+            "in": "header",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          {
+            "name": "accountId",
+            "in": "path",
+            "description": "The bank account ID to which the end user has consented to provide access to the account information. One of the values necessary to query information about an account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "VmhJQ0lKSHBKcEJ4TXByNHE2U3BKMG1SU3JXYStFVXBISDdCQUhLaHJXcz0="
+          },
+          {
+            "name": "bankId",
+            "in": "path",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alior"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KycDetailsResp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError404"
+                }
+              }
+            }
+          },
+          "430": {
+            "description": "Request Failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError430"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FizenError500"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SignResp": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "bankId": {
+              "type": "string",
+              "description": "Bank identifier",
+              "example": "alior"
+            },
+            "bankName": {
+              "type": "string",
+              "description": "Bank Name",
+              "example": "Alior Bank"
+            },
+            "apiVersion": {
+              "type": "string",
+              "description": "Bank API version",
+              "example": "v3_0.1"
+            },
+            "retailUrl": {
+              "type": "string",
+              "description": "The authorization service for consent to a retail bank account access and initiate payment (for specific operation type AIS, PIS_DOMESTIC, PIS_RECURRING).",
+              "example": "http://api.sandbox.fizen.com/alior/initiate/"
+            },
+            "companyUrl": {
+              "type": "string",
+              "description": "The authorization service for consent to a company bank account access (for operation type AIS)",
+              "example": "http://api.sandbox.fizen.com/alior-company/initiate/"
+            },
+            "jdgSupportedOnRetail": {
+              "type": "boolean",
+              "description": "Indicates whether sole proprietorship accounts (JDG – \"jednoosobowa działalność gospodarcza\") are supported via retail consent initialization endpoints. When set to true, JDG accounts should use the \"retail\" flow instead of the \"company\" flow.",
+              "example": true
+            },
+            "health": {
+              "type": "array",
+              "description": "Confirmed bank api availability",
+              "example": true
+            },
+            "senderAccount": {
+              "type": "array",
+              "description": "Transfer Sender Account Number is/isn't sent in POST back (for operation Type PIS_DOMESTIC)",
+              "example": true
+            },
+            "active": {
+              "type": "array",
+              "description": "Activated/deactivated bank in Fizen API",
+              "example": true
+            }
+          }
+        }
+      },
+      "PaymentResp": {
+        "type": "object",
+        "properties": {
+          "banks": {
+            "$ref": "#/components/schemas/SignResp"
+          }
+        }
+      },
+      "FizenError": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Error status",
+            "example": "BAD_REQUEST"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message.",
+            "example": "Validation exception - Missing request header 'apiKey' for method parameter of type String"
+          },
+          "bank": {
+            "type": "string",
+            "description": "Bank identifier",
+            "example": "MBANK"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Client name given by Fizen",
+            "example": "KLIENT1"
+          },
+          "state": {
+            "type": "string",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "d2b75e70-c735-10rd-9018-4510c14d98bc"
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp with the following format YYYY-MM-DD",
+            "example": "2022-10-14T18:46:41.821666"
+          },
+          "errorId": {
+            "type": "string",
+            "description": "API Fizen error identifier",
+            "example": "FIZEN_ERROR_UNKNOWN_UNKNOWN_20221003T104705365314_F508718D42F711ED929F2FD8F8242F0C"
+          }
+        }
+      },
+      "InitResp": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated for when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service) and initiate a payment (PIS service)",
+            "example": "ODY5MzQ4NWMyNjk4ZmYwMzE2ZjE0ZGEzYzMwYTE4Yzk3YTRkMDY4MV9iYmRjYTc0NC01MDcxLTExZWQtYWY1Zi1hZGVjZDM3MzQyZjRfaW5nX2JiZGNhNzQzLTUwNzEtMTFlZC1hZjVmLTJiMTMzMTA5MjVmZQ=="
+          },
+          "redirectUri": {
+            "type": "string",
+            "description": "A bank interface URI the end user uses to authorize consent for access to a retail bank account (AIS) or initiate a payment (PIS service)",
+            "example": "https://bankdomain.pl/login/#/7f7edab4-1cf4-4d0f-ab31-d9a574d86a0d"
+          }
+        }
+      },
+      "FizenError404": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Error status",
+            "example": "Not Found"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message",
+            "example": "State not cached or State improper for bank Exception"
+          },
+          "bank": {
+            "type": "string",
+            "description": "Bank identifier",
+            "example": "ING"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Client name given by Fizen",
+            "example": "KLIENT1"
+          },
+          "state": {
+            "type": "string",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp with the following format YYYY-MM-DD",
+            "example": "2022-10-14T18:46:41.821666"
+          },
+          "errorId": {
+            "type": "string",
+            "description": "API Fizen error identifier",
+            "example": "FIZEN_ERROR_FIZEN_UNKNOWN_20230309T172805934548_5EDE9D96BE9711ED92D8F32AC3D7ADD5"
+          },
+          "sendPostWithError": {
+            "type": "string",
+            "description": null,
+            "example": true
+          },
+          "rawClientName": {
+            "type": "string",
+            "description": "The name of the client in its original (raw) format as provided in the request.",
+            "example": "klient1"
+          }
+        }
+      },
+      "FizenError430": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Error status",
+            "example": "Request Failed"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message",
+            "example": "Api Bank service error - please contact Fizen in order to resolve the issue. Remember to attach errorId."
+          },
+          "bank": {
+            "type": "string",
+            "description": "Bank identifier",
+            "example": "ING"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Client name given by Fizen",
+            "example": "KLIENT1"
+          },
+          "state": {
+            "type": "string",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp with the following format YYYY-MM-DD",
+            "example": "2022-10-14T18:46:41.821666"
+          },
+          "errorId": {
+            "type": "string",
+            "description": "API Fizen error identifier",
+            "example": "FIZEN_ERROR_FIZEN_UNKNOWN_20230309T172805934548_5EDE9D96BE9711ED92D8F32AC3D7ADD5"
+          },
+          "sendPostWithError": {
+            "type": "boolean",
+            "description": "Indicates whether Fizen will send an error notification POST according to the client's configuration.",
+            "example": true
+          },
+          "rawClientName": {
+            "type": "string",
+            "description": "The name of the client in its original (raw) format as provided in the request.",
+            "example": "klient1"
+          },
+          "bankResponseCode": {
+            "type": "integer",
+            "description": "Optional bank response code. This field is returned only when enabled in the client's configuration.",
+            "example": 430
+          },
+          "bankResponseMessage": {
+            "type": "string",
+            "description": "Optional bank response message. This field is returned only when enabled in the client's configuration.",
+            "example": "Bank rejected the request."
+          }
+        }
+      },
+      "FizenError500": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Error status",
+            "example": "INTERNAL_SERVER_ERROR"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message",
+            "example": "Internal server error - please contact Fizen in order to resolve the issue. Remember to attach errorId."
+          },
+          "bank": {
+            "type": "string",
+            "description": "Bank identifier",
+            "example": "MBANK"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Client name given by Fizen",
+            "example": "KLIENT1"
+          },
+          "state": {
+            "type": "string",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp with the following format YYYY-MM-DD",
+            "example": "2022-10-14T18:46:41.821666"
+          },
+          "errorId": {
+            "type": "string",
+            "description": "API Fizen error identifier",
+            "example": "FIZEN_ERROR_FIZEN_MBANK_20221003T105358370556_EB34C50742F811EDA37211747EA65C35"
+          },
+          "sendPostWithError": {
+            "type": "string",
+            "description": null,
+            "example": true
+          },
+          "rawClientName": {
+            "type": "string",
+            "description": "The name of the client in its original (raw) format as provided in the request.",
+            "example": "klient1"
+          }
+        }
+      },
+      "AccountsArrayPostResponse": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "description": "Account Id",
+            "example": "TDBrRUhnT1cwNWNtYlNlcasdasdasdasd1eERIWTNGU3FTTk9JaGNmdfsdfsdfds5bDRTMk10NVI3b25UUQ=="
+          }
+        }
+      },
+      "AisCallbackResponse": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated for when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service) and initiate a payment (PIS service)",
+            "example": "44cbcvb6-f6c8-11ee-test-1bedccc3f6d2"
+          },
+          "userId": {
+            "type": "string",
+            "description": "UserId is a unique identifier for a user used to distinguish and access specific user-related information.",
+            "example": "Fizen"
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Identifier of the bank related to the request.",
+            "example": "mbank"
+          },
+          "accounts": {
+            "type": "array",
+            "description": "A table containing 'accountId' identifiers through which user accounts can be identified.",
+            "example": [
+              {
+                "accountId": "TDBrRUhnT1cASDASD23423432443243254534534lcjUDASDASDasdsdadaRTMk10NVI3b25UUQ=="
+              },
+              {
+                "accountId": "c2xYNVhldWpVUUdtbS9INW53c2k0M2FSDADSDAFApc2pVVmZUQ2k1WXRCd1pKVFg0TWl1bFBncQ=="
+              }
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AccountsArrayPostResponse"
+            }
+          },
+          "consentExpirationDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the user's consent expires. After this moment, access to account data is no longer allowed.",
+            "example": "2026-06-08T13:07:25.755Z"
+          }
+        }
+      },
+      "ErrorCallbackResponse": {
+        "type": "object",
+        "description": "Represents an error returned during request processing.",
+        "properties": {
+          "errorId": {
+            "type": "string",
+            "description": "A unique identifier for the error.",
+            "example": "f1e2b7d3-3dbe-442b-bc3f-95de10fe2e5f"
+          },
+          "errorDetails": {
+            "type": "string",
+            "description": "A detailed message describing the nature of the error.",
+            "example": "Missing required NIP for bank paribas-company"
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Identifier of the bank related to the request.",
+            "example": "mbank"
+          },
+          "state": {
+            "type": "string",
+            "description": "Unique internal state identifier used to track the request.",
+            "example": "79d937fb-e8bb-4d4f-9db4-1aab9240e0a4"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Unique user identifier, generated on the client's side.",
+            "example": "user-9f01e212"
+          }
+        }
+      },
+      "ErrorCallbackRequest": {
+        "type": "object",
+        "description": "Error notification sent by Fizen to the client's configured error callback endpoint.",
+        "properties": {
+          "errorId": {
+            "type": "string",
+            "description": "A unique identifier for the error.",
+            "example": "f1e2b7d3-3dbe-442b-bc3f-95de10fe2e5f"
+          },
+          "errorDetails": {
+            "type": "string",
+            "description": "A detailed message describing the nature of the error.",
+            "example": "Bank rejected the payment"
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Identifier of the bank related to the request.",
+            "example": "mbank"
+          },
+          "state": {
+            "type": "string",
+            "description": "Unique internal state identifier used to track the request.",
+            "example": "79d937fb-e8bb-4d4f-9db4-1aab9240e0a4"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Unique user identifier, generated on the client's side.",
+            "example": "user-9f01e212"
+          },
+          "bankResponseCode": {
+            "type": "integer",
+            "description": "Optional bank response code. This field is included in the error notification only when enabled in the client's configuration.",
+            "example": 430
+          },
+          "bankResponseMessage": {
+            "type": "string",
+            "description": "Optional bank response message. This field is included in the error notification only when enabled in the client's configuration.",
+            "example": "Bank rejected the payment"
+          }
+        }
+      },
+      "AccountDTO": {
+        "type": "object",
+        "properties": {
+          "nameAddress": {
+            "type": "string",
+            "description": "Account owner name address field",
+            "example": "Jan Kowalski, ul. Malinowa 12, Warszawa"
+          },
+          "accountNumber": {
+            "type": "string",
+            "description": "Account number",
+            "example": "PL47105000282100002303150001"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Account currency",
+            "example": "PL"
+          },
+          "availableBalance": {
+            "type": "string",
+            "description": "Available account balance",
+            "example": "11012.34"
+          },
+          "bookingBalance": {
+            "type": "string",
+            "description": "Booking account balance",
+            "example": "15112.34"
+          },
+          "accountDescription": {
+            "type": "string",
+            "description": "Account description",
+            "example": "current account"
+          },
+          "accountId": {
+            "type": "string",
+            "description": "Account identifier",
+            "example": "ExampleAccountIIVzdweGpkUS95OTNnOTdxMXZrOEk0QjUwOU1tU2iMA=="
+          }
+        }
+      },
+      "AccountDetailsResp": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated for when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "ODY5MzQ4NWMyNjk4ZmYwMzE2ZjE0ZGEzYzMwYTE4Yzk3YTRkMDY4MV9iYmRjYTc0NC01MDcxLTExZWQtYWY1Zi1hZGVjZDM3MzQyZjRfaW5nX2JiZGNhNzQzLTUwNzEtMTFlZC1hZjVmLTJiMTMzMTA5MjVmZQ=="
+          },
+          "userId": {
+            "type": "string",
+            "description": "End user ID, generated on the client's side when initiating the request from FIZEN API",
+            "example": 432532453425
+          },
+          "consentExpirationDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the user's consent expires. After this moment, access to account data is no longer allowed.",
+            "example": "2026-06-08T13:07:25.755Z"
+          },
+          "details": {
+            "$ref": "#/components/schemas/AccountDTO"
+          }
+        }
+      },
+      "TransactionPartyDTO": {
+        "type": "object",
+        "properties": {
+          "accountNumber": {
+            "type": "string",
+            "description": "Account number",
+            "example": "PL47105000282100002303150001"
+          },
+          "nameAddress": {
+            "type": "string",
+            "description": "Name address field",
+            "example": "John Werner, Berliner street 12, London"
+          }
+        }
+      },
+      "TransactionDTO": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Transaction id",
+            "example": "Credit card technical account"
+          },
+          "description": {
+            "type": "string",
+            "description": "Transaction description",
+            "example": "Payment for order number 3456"
+          },
+          "status": {
+            "type": "string",
+            "description": "Transaction status",
+            "example": "DONE",
+            "enum": [
+              "PENDING",
+              "DONE",
+              "SCHEDULED",
+              "REJECTED",
+              "CANCELED",
+              "HOLD"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "description": "Transaction category",
+            "example": "CREDIT",
+            "enum": [
+              "CREDIT",
+              "DEBIT"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "Transaction type",
+            "example": "TRANSFER"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Transaction amount",
+            "example": "0.99"
+          },
+          "tradeDate": {
+            "type": "string",
+            "description": "Transaction execution date (YYYY-MM-DD)",
+            "example": "2025-01-17"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Transaction currency",
+            "example": "EUR"
+          },
+          "sender": {
+            "$ref": "#/components/schemas/TransactionPartyDTO"
+          },
+          "recipient": {
+            "$ref": "#/components/schemas/TransactionPartyDTO"
+          }
+        }
+      },
+      "TransactionListResp": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated for when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "ODY5MzQ4NWMyNjk4ZmYwMzE2ZjE0ZGEzYzMwYTE4Yzk3YTRkMDY4MV9iYmRjYTc0NC01MDcxLTExZWQtYWY1Zi1hZGVjZDM3MzQyZjRfaW5nX2JiZGNhNzQzLTUwNzEtMTFlZC1hZjVmLTJiMTMzMTA5MjVmZQ=="
+          },
+          "userId": {
+            "type": "string",
+            "description": "Unique end user ID, generated on the client's side when initiating the request from FIZEN API",
+            "example": 432532453425
+          },
+          "consentExpirationDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the user's consent expires. After this moment, access to account data is no longer allowed.",
+            "example": "2026-06-08T13:07:25.755Z"
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionDTO"
+            }
+          },
+          "transactionsStatusesFetchFailures": {
+            "type": "array",
+            "description": "A list of transaction types that failed to be retrieved.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "DONE",
+                "PENDING",
+                "SCHEDULED",
+                "REJECTED",
+                "CANCELLED"
+              ]
+            }
+          }
+        }
+      },
+      "KycDetailsResp": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "ODY5MzQ4NWMyNjk4ZmYwMzE2ZjE0ZGEzYzMwYTE4Yzk3YTRkMDY4MV9iYmRjYTc0NC01MDcxLTExZWQtYWY1Zi1hZGVjZDM3MzQyZjRfaW5nX2JiZGNhNzQzLTUwNzEtMTFlZC1hZjVmLTJiMTMzMTA5MjVmZQ=="
+          },
+          "userId": {
+            "type": "string",
+            "description": "Unique end user ID, generated on the client's side when initiating the request from FIZEN API",
+            "example": 432532453425
+          },
+          "nameAddress": {
+            "type": "string",
+            "description": "User name and address",
+            "example": "Agata Nowak ul. Astrów 12/1 40-748 Katowice"
+          }
+        }
+      },
+      "PisDomesticCallbackResponse": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated for when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service) and initiate a payment (PIS service)",
+            "example": "44cbcvb6-f6c8-11ee-test-1bedccc3f6d2"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Unique user identifier, generated on the client's side.",
+            "example": "Fizen"
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Identifier of the bank related to the request.",
+            "example": "mbank"
+          },
+          "paymentStatus": {
+            "type": "string",
+            "description": "Payment status contains information about the status of a specific payment.",
+            "example": "SUBMITTED"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Value representing information about the money value of the transfer.",
+            "example": 0.99
+          },
+          "senderAccount": {
+            "type": "string",
+            "description": "The SenderAccount field contains sender's account number.",
+            "example": "PL49102028922276300500000000"
+          }
+        }
+      },
+      "PaymentStatus": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "The unique identifier of the end user initiating the payment. The value is generated by the client and passed to the Fizen API.",
+            "example": 432532453425
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Bank identifier the user will authorize consent for Account Information Service (AIS) and Payment Initiation Services (PIS)",
+            "example": "alior"
+          },
+          "paymentStatus": {
+            "type": "string",
+            "description": "Payment status",
+            "example": "DONE"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Payment amount. Format: d+.d{2}\n",
+            "example": 0.99
+          },
+          "senderAccount": {
+            "type": "string",
+            "description": "Transfer Sender Account Number",
+            "example": "PL44160084586221235245815289"
+          }
+        }
+      },
+      "BundlePayment": {
+        "type": "object",
+        "properties": {
+          "senderAccountNumber": {
+            "type": "string",
+            "description": "Sender's account number used for initiating the payment.",
+            "example": "PL12109010140000071219812874"
+          },
+          "senderNameAddress": {
+            "type": "string",
+            "description": "Sender's name and address combined as a single string.",
+            "example": "Jan Kowalski, ul. Polna 3, 00-001 Warszawa"
+          },
+          "payments": {
+            "type": "array",
+            "description": "List of payment instructions",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "string",
+                  "description": "Payment amount. Format: d+.d{2}\n",
+                  "example": "1.00"
+                },
+                "accountNumber": {
+                  "type": "string",
+                  "description": "Recipient's account",
+                  "example": "PL92124049371831347560745013"
+                },
+                "accountName": {
+                  "type": "string",
+                  "description": "Recipient's name",
+                  "example": "Company Name SA"
+                },
+                "accountAddress": {
+                  "type": "string",
+                  "description": "Recipient's address",
+                  "example": "Company Address"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Transfer title",
+                  "example": "FV VAT 20/04/2023"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "Transfer currency",
+                  "example": "PLN"
+                },
+                "executionDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Date of the execution transfer",
+                  "example": "2025-09-15"
+                }
+              }
+            },
+            "example": [
+              {
+                "amount": "1.00",
+                "accountNumber": "PL92124049371831347560745013",
+                "accountName": "Company 1",
+                "accountAddress": "Address 1",
+                "title": "FV VAT 21/04/2025",
+                "currency": "PLN",
+                "executionDate": "2025-09-15"
+              },
+              {
+                "amount": "2.50",
+                "accountNumber": "PL92124049371831347560745013",
+                "accountName": "Company 2",
+                "accountAddress": "Address 2",
+                "title": "FV VAT 20/04/2025",
+                "currency": "PLN",
+                "executionDate": "2025-10-01"
+              }
+            ]
+          }
+        }
+      },
+      "BundlePaymentsRequest": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/BundlePayment"
+        }
+      },
+      "BundlePaymentsResponse": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Identifier of the request/session",
+            "example": "28a0827e-2fe1-11f0-8c89-f71a8be202a4"
+          },
+          "redirectUri": {
+            "type": "string",
+            "format": "uri",
+            "description": "Redirect URL after successful initiation",
+            "example": "https://devportal.bank.pl/login/#/cfk97460-7f86-4165-b5h3-j2fd93h4eaf8"
+          },
+          "payments": {
+            "type": "array",
+            "description": "List of payment instructions",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "string",
+                  "description": "Payment amount. Format: d+.d{2}\n",
+                  "example": "1.00"
+                },
+                "accountNumber": {
+                  "type": "string",
+                  "description": "Recipient's account",
+                  "example": "PL92124049371831347560745013"
+                },
+                "accountName": {
+                  "type": "string",
+                  "description": "Recipient's name",
+                  "example": "Company Name SA"
+                },
+                "accountAddress": {
+                  "type": "string",
+                  "description": "Recipient's address",
+                  "example": "Company Address SA"
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Transfer title",
+                  "example": "FV VAT 20/04/2023"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "Transfer currency",
+                  "example": "PLN"
+                },
+                "executionDate": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "Date of the execution transfer",
+                  "example": "2026-08-12"
+                },
+                "uuid": {
+                  "type": "string",
+                  "description": "Unique ID of the single payment",
+                  "example": "28a05b6b-2fe1-11f0-8c89-bba57c1fcfb6"
+                }
+              }
+            },
+            "example": [
+              {
+                "amount": "1.00",
+                "accountNumber": "PL92124049371831347560745013",
+                "accountName": "Company 1",
+                "accountAddress": "Address 1",
+                "title": "FV VAT 21/04/2025",
+                "currency": "PLN",
+                "executionDate": "2025-09-15"
+              },
+              {
+                "amount": "2.50",
+                "accountNumber": "PL92124049371831347560745013",
+                "accountName": "Company 2",
+                "accountAddress": "Address 2",
+                "title": "FV VAT 20/04/2025",
+                "currency": "PLN",
+                "executionDate": "2025-10-01"
+              }
+            ]
+          }
+        }
+      },
+      "InitRespBundle": {
+        "type": "array",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated for when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service) and initiate a payment (PIS service)",
+            "example": "ODY5MzQ4NWMyNjk4ZmYwMzE2ZjE0ZGEzYzMwYTE4Yzk3YTRkMDY4MV9iYmRjYTc0NC01MDcxLTExZWQtYWY1Zi1hZGVjZDM3MzQyZjRfaW5nX2JiZGNhNzQzLTUwNzEtMTFlZC1hZjVmLTJiMTMzMTA5MjVmZQ=="
+          },
+          "redirectUri": {
+            "type": "string",
+            "description": "A bank interface URI the end user uses to authorize consent for access to a retail bank account (AIS) or initiate a payment (PIS service)",
+            "example": "https://bankdomain.pl/login/#/7f7edab4-1cf4-4d0f-ab31-d9a574d86a0d"
+          },
+          "payments": {
+            "$ref": "#/components/schemas/BundlePaymentsResponse"
+          }
+        },
+        "items": {
+          "$ref": "#/components/schemas/BundlePaymentsResponse"
+        }
+      },
+      "BundlePaymentsStatus": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "Payment amount. Format: d+.d{2}\n",
+            "example": 0.99
+          },
+          "accountNumber": {
+            "type": "string",
+            "description": "Recipient's account",
+            "example": "PL92124049371831347560745013"
+          },
+          "accountName": {
+            "type": "string",
+            "description": "Recipient's name",
+            "example": "Company Name SA"
+          },
+          "accountAddress": {
+            "type": "string",
+            "description": "Recipient's address",
+            "example": "Company Addresss"
+          },
+          "title": {
+            "type": "string",
+            "description": "Transfer title",
+            "example": "FV VAT 20/04/2023"
+          },
+          "currency": {
+            "type": "string",
+            "description": "Transfer currency",
+            "example": "PLN"
+          },
+          "executionDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date of the execution transfer",
+            "example": "2023-04-28"
+          },
+          "uuid": {
+            "type": "string",
+            "description": "single payment id",
+            "example": "28c77254-fafe-11ed-854a-d5c1496c6a3d"
+          },
+          "paymentStatus": {
+            "type": "string",
+            "description": "single payment status",
+            "example": "SCHEDULED"
+          }
+        },
+        "example": [
+          {
+            "amount": "120.00",
+            "accountNumber": "PL92124049371831347560745013",
+            "accountName": "Example Company SA",
+            "accountAddress": "ul. Przykładowa 1, 00-001 Warszawa",
+            "title": "FV VAT 14/05/2025",
+            "currency": "PLN",
+            "executionDate": "2025-05-20T00:00:00Z",
+            "uuid": "1f4a7c32-5b3f-11ee-8c99-0242ac120002",
+            "paymentStatus": "SCHEDULED"
+          },
+          {
+            "amount": "1250.00",
+            "accountNumber": "PL92124049371831347560745013",
+            "accountName": "Example Company SA",
+            "accountAddress": "ul. Przykładowa 1, 00-001 Warszawa",
+            "title": "FV VAT 12/05/2025",
+            "currency": "PLN",
+            "executionDate": "2025-05-20T00:00:00Z",
+            "uuid": "1f4a7c32-5b3f-11ee-8c99-0242ac120002",
+            "paymentStatus": "SCHEDULED"
+          }
+        ]
+      },
+      "PisBundleCallbackResponse": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The value generated for when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service) and initiate a payment (PIS service)",
+            "example": "44cbcvb6-f6c8-11ee-test-1bedccc3f6d2"
+          },
+          "userId": {
+            "type": "string",
+            "description": "Unique user identifier, generated on the client's side.",
+            "example": "Fizen"
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Identifier of the bank related to the request.",
+            "example": "mbank"
+          },
+          "bundleStatus": {
+            "type": "string",
+            "description": "Bundle Payment status contains information about the status of a specific payment.",
+            "example": "IN_PROGRESS"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Value representing information about the money value of the transfer.",
+            "example": 0.99
+          },
+          "payments": {
+            "type": "array",
+            "description": "Payments array.",
+            "items": {
+              "$ref": "#/components/schemas/BundlePaymentsStatus"
+            }
+          }
+        }
+      },
+      "BundleStatus": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "description": "User id",
+            "example": "Fizen"
+          },
+          "bankId": {
+            "type": "string",
+            "description": "Bank name",
+            "example": "mbank"
+          },
+          "bundleStatus": {
+            "type": "string",
+            "description": "Bundle Payment status contains information about the status of a specific payment.",
+            "example": "IN_PROGRESS"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Value representing information about the money value of the transfer.",
+            "example": 0.99
+          },
+          "payments": {
+            "type": "array",
+            "description": "Payments array.",
+            "items": {
+              "$ref": "#/components/schemas/BundlePaymentsStatus"
+            }
+          }
+        }
+      },
+      "FizenError429": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Error status",
+            "example": "Request Failed"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message",
+            "example": "AIS limited exceeded exception. Try again tomorrow or in 24 hours from last successful request."
+          },
+          "bank": {
+            "type": "string",
+            "description": "Bank identifier",
+            "example": "ING"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Client name given by Fizen",
+            "example": "KLIENT1"
+          },
+          "state": {
+            "type": "string",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp with the following format YYYY-MM-DD",
+            "example": "2022-10-14T18:46:41.821666"
+          },
+          "errorId": {
+            "type": "string",
+            "description": "API Fizen error identifier",
+            "example": "FIZEN_ERROR_FIZEN_UNKNOWN_20230309T172805934548_5EDE9D96BE9711ED92D8F32AC3D7ADD5"
+          },
+          "sendPostWithError": {
+            "type": "string",
+            "description": null,
+            "example": true
+          },
+          "rawClientName": {
+            "type": "string",
+            "description": "The name of the client in its original (raw) format as provided in the request.",
+            "example": "klient1"
+          }
+        }
+      },
+      "FizenError401": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Error status",
+            "example": "Unauthorized"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Error message",
+            "example": "State not cached or State improper for bank Exception"
+          },
+          "bank": {
+            "type": "string",
+            "description": "Bank identifier",
+            "example": "ING"
+          },
+          "clientName": {
+            "type": "string",
+            "description": "Client name given by Fizen",
+            "example": "KLIENT1"
+          },
+          "state": {
+            "type": "string",
+            "description": "The value generated when starting the linking process for the particular bank interface to authorize consent to retrieve the account information (AIS service)",
+            "example": "d2b75e70-c735-13ed-9018-4510c14d98bc"
+          },
+          "dateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp with the following format YYYY-MM-DD",
+            "example": "2022-10-14T18:46:41.821666"
+          },
+          "errorId": {
+            "type": "string",
+            "description": "API Fizen error identifier",
+            "example": "FIZEN_ERROR_FIZEN_UNKNOWN_20230309T172805934548_5EDE9D96BE9711ED92D8F32AC3D7ADD5"
+          },
+          "sendPostWithError": {
+            "type": "string",
+            "description": null,
+            "example": true
+          },
+          "rawClientName": {
+            "type": "string",
+            "description": "The name of the client in its original (raw) format as provided in the request.",
+            "example": "klient1"
+          }
+        }
+      }
+    },
+    "callbacks": {
+      "AisCallback": {
+        "AIS callback result": {
+          "post": {
+            "summary": "Account Information Service callback",
+            "responses": {
+              "200": {
+                "description": "Callback payload",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/AisCallbackResponse"
+                    }
+                  }
+                }
+              },
+              "500": {
+                "description": "Error callback",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorCallbackResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ErrorCallback": {
+        "Error callback result": {
+          "post": {
+            "summary": "Error callback",
+            "requestBody": {
+              "required": true,
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ErrorCallbackRequest"
+                  },
+                  "examples": {
+                    "errorNotification": {
+                      "summary": "Error notification sent by Fizen",
+                      "value": {
+                        "errorId": "f9b8a9cd-...",
+                        "errorDetails": "Bank rejected the payment",
+                        "bankId": "mbank",
+                        "state": "d42fa...",
+                        "userId": "user-123",
+                        "bankResponseCode": 430,
+                        "bankResponseMessage": "Bank rejected the payment"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "responses": {
+              "200": {
+                "description": "Error notification accepted"
+              },
+              "500": {
+                "description": "Internal server error while processing the callback",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorCallbackResponse"
+                    },
+                    "examples": {
+                      "example1": {
+                        "summary": "Example error response",
+                        "value": {
+                          "errorId": "f9b8a9cd-...",
+                          "errorDetails": "Missing required NIP",
+                          "bankId": "mbank",
+                          "state": "d42fa...",
+                          "userId": ""
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PisCallback": {
+        "PIS callback result": {
+          "post": {
+            "summary": "Payment Information Service callback",
+            "responses": {
+              "200": {
+                "description": "Callback payload",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PisDomesticCallbackResponse"
+                    }
+                  }
+                }
+              },
+              "500": {
+                "description": "Error callback",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorCallbackResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "PisBundleCallback": {
+        "PIS callback result": {
+          "post": {
+            "summary": "Bundle Payment Information Service callback",
+            "responses": {
+              "200": {
+                "description": "Callback payload",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/PisBundleCallbackResponse"
+                    }
+                  }
+                }
+              },
+              "500": {
+                "description": "Error callback",
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/ErrorCallbackResponse"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
