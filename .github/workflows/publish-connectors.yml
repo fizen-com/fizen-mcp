@@ -1,0 +1,54 @@
+name: Publish hosted connectors
+
+# Run by hand (Actions > Publish hosted connectors > Run workflow). Publishes registry/*.json, the hosted personal and
+# business connectors, to the official MCP Registry. Signing in from a terminal cannot publish for an organization
+# (modelcontextprotocol/registry#1468), GitHub Actions can. A version is published once: raise it in the file first.
+
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: Which entry
+        type: choice
+        options: [both, personal, business]
+        default: both
+
+permissions:
+  contents: read
+  id-token: write # MCP Registry login (OIDC)
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.16
+      ENTRY: ${{ inputs.entry }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Publish to the MCP Registry
+        run: |
+          set -euo pipefail
+          if [ "$ENTRY" = both ]; then files="registry/personal.json registry/business.json"; else files="registry/$ENTRY.json"; fi
+          for f in $files; do ./mcp-publisher validate "$f"; done
+          ./mcp-publisher login github-oidc
+          for f in $files; do ./mcp-publisher publish "$f"; done
