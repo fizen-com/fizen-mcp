@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fizen-com/fizen-personal",
+  "title": "Fizen",
+  "description": "Your Polish bank accounts in Claude or ChatGPT: balances and transactions. Read-only, PSD2 (KNF).",
+  "websiteUrl": "https://fizen.com/personal",
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/fizen-com/fizen-mcp/main/icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dashboard.fizen.com/mcp"
+    }
+  ]
+}
