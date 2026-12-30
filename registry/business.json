@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fizen-com/fizen-business",
+  "title": "Fizen for Business",
+  "description": "A Polish company's bank accounts, KSeF invoices and cash forecast for AI assistants. Read-only.",
+  "websiteUrl": "https://fizen.com/business",
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/fizen-com/fizen-mcp/main/icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://company.fizen.com/mcp"
+    }
+  ]
+}
